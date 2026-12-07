@@ -1,0 +1,1 @@
+{"type": "user", "sessionId": "0a1b2c3d-0000-4000-8000-000000000004", "cwd": "/tmp/orbital-plugin-fixture-scratch", "timestamp": "2026-11-15T10:00:00Z", "entrypoint": "cli", "gitBranch": "HEAD", "message": {"role": "user", "content": "Try the parser on a scratch file please"}}

@@ -1,0 +1,465 @@
+{
+ "artifacts": {
+  "artifacts": [
+   {
+    "agents": [
+     "codex"
+    ],
+    "at": "2026-11-16T11:00:05+00:00",
+    "exists": true,
+    "folder": "<home>/work/loose",
+    "kind": "markdown",
+    "name": "notes.md",
+    "path": "<home>/work/loose/notes.md",
+    "place": "loose",
+    "project": null,
+    "session": "codex:019a0000-0000-7000-8000-0000000000c1",
+    "sessions": 1
+   },
+   {
+    "agents": [
+     "claude-code"
+    ],
+    "at": "2026-11-16T09:00:05+00:00",
+    "exists": true,
+    "folder": "<home>/work/proj",
+    "kind": "markdown",
+    "name": "plan.md",
+    "path": "<home>/work/proj/docs/plan.md",
+    "place": "proj",
+    "project": "<pid>",
+    "session": "claude-code:44444444-0000-4000-8000-000000000001",
+    "sessions": 1
+   }
+  ],
+  "complete": true,
+  "limit": 50,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "total": 2
+ },
+ "artifacts?limit=2&offset=1": {
+  "artifacts": [
+   {
+    "agents": [
+     "claude-code"
+    ],
+    "at": "2026-11-16T09:00:05+00:00",
+    "exists": true,
+    "folder": "<home>/work/proj",
+    "kind": "markdown",
+    "name": "plan.md",
+    "path": "<home>/work/proj/docs/plan.md",
+    "place": "proj",
+    "project": "<pid>",
+    "session": "claude-code:44444444-0000-4000-8000-000000000001",
+    "sessions": 1
+   }
+  ],
+  "complete": true,
+  "limit": 2,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 1,
+  "total": 2
+ },
+ "artifacts?limit=200": {
+  "artifacts": [
+   {
+    "agents": [
+     "codex"
+    ],
+    "at": "2026-11-16T11:00:05+00:00",
+    "exists": true,
+    "folder": "<home>/work/loose",
+    "kind": "markdown",
+    "name": "notes.md",
+    "path": "<home>/work/loose/notes.md",
+    "place": "loose",
+    "project": null,
+    "session": "codex:019a0000-0000-7000-8000-0000000000c1",
+    "sessions": 1
+   },
+   {
+    "agents": [
+     "claude-code"
+    ],
+    "at": "2026-11-16T09:00:05+00:00",
+    "exists": true,
+    "folder": "<home>/work/proj",
+    "kind": "markdown",
+    "name": "plan.md",
+    "path": "<home>/work/proj/docs/plan.md",
+    "place": "proj",
+    "project": "<pid>",
+    "session": "claude-code:44444444-0000-4000-8000-000000000001",
+    "sessions": 1
+   }
+  ],
+  "complete": true,
+  "limit": 200,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "total": 2
+ },
+ "artifacts?q=": {
+  "artifacts": [
+   {
+    "agents": [
+     "codex"
+    ],
+    "at": "2026-11-16T11:00:05+00:00",
+    "exists": true,
+    "folder": "<home>/work/loose",
+    "kind": "markdown",
+    "name": "notes.md",
+    "path": "<home>/work/loose/notes.md",
+    "place": "loose",
+    "project": null,
+    "session": "codex:019a0000-0000-7000-8000-0000000000c1",
+    "sessions": 1
+   },
+   {
+    "agents": [
+     "claude-code"
+    ],
+    "at": "2026-11-16T09:00:05+00:00",
+    "exists": true,
+    "folder": "<home>/work/proj",
+    "kind": "markdown",
+    "name": "plan.md",
+    "path": "<home>/work/proj/docs/plan.md",
+    "place": "proj",
+    "project": "<pid>",
+    "session": "claude-code:44444444-0000-4000-8000-000000000001",
+    "sessions": 1
+   }
+  ],
+  "complete": true,
+  "limit": 50,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "total": 2
+ },
+ "projects": {
+  "complete": true,
+  "limit": 50,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "projects": [
+   {
+    "agents": [
+     "claude-code"
+    ],
+    "at": "2026-11-16T09:00:09+00:00",
+    "folder": "<home>/work/proj",
+    "id": "<pid>",
+    "name": "proj",
+    "parent": "<home>/work"
+   }
+  ],
+  "total": 1
+ },
+ "projects?limit=2&offset=1": {
+  "complete": true,
+  "limit": 2,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 1,
+  "projects": [],
+  "total": 1
+ },
+ "projects?limit=200": {
+  "complete": true,
+  "limit": 200,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "projects": [
+   {
+    "agents": [
+     "claude-code"
+    ],
+    "at": "2026-11-16T09:00:09+00:00",
+    "folder": "<home>/work/proj",
+    "id": "<pid>",
+    "name": "proj",
+    "parent": "<home>/work"
+   }
+  ],
+  "total": 1
+ },
+ "projects?q=": {
+  "complete": true,
+  "limit": 50,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "projects": [
+   {
+    "agents": [
+     "claude-code"
+    ],
+    "at": "2026-11-16T09:00:09+00:00",
+    "folder": "<home>/work/proj",
+    "id": "<pid>",
+    "name": "proj",
+    "parent": "<home>/work"
+   }
+  ],
+  "total": 1
+ },
+ "sessions": {
+  "complete": true,
+  "limit": 50,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "sessions": [
+   {
+    "agent": "codex",
+    "at": "2026-11-16T12:00:30+00:00",
+    "by_agent": true,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "codex:019a0000-0000-7000-8000-0000000000c2",
+    "reply": "Three questions are still open.",
+    "state": null,
+    "stopped": null,
+    "title": "Summarise the open questions for the release notes"
+   },
+   {
+    "agent": "codex",
+    "at": "2026-11-16T11:00:09+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "codex:019a0000-0000-7000-8000-0000000000c1",
+    "reply": "The open questions are in notes.md.",
+    "state": null,
+    "stopped": null,
+    "title": "Collect the open questions into notes"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-11-16T10:00:04+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "claude-code:44444444-0000-4000-8000-000000000002",
+    "reply": null,
+    "state": "error",
+    "stopped": "usage_limit",
+    "title": "Rename the photos by the date taken"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-11-16T09:00:09+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/proj",
+    "place": "proj",
+    "project": "<pid>",
+    "ref": "claude-code:44444444-0000-4000-8000-000000000001",
+    "reply": "The plan is written in docs/plan.md, with the three steps we agreed.",
+    "state": null,
+    "stopped": null,
+    "title": "Write the plan for the sync module"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-10-01T10:00:04+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "claude-code:44444444-0000-4000-8000-000000000003",
+    "reply": null,
+    "state": null,
+    "stopped": "usage_limit",
+    "title": "Sort the receipts into folders"
+   }
+  ],
+  "total": 5
+ },
+ "sessions?limit=2&offset=1": {
+  "complete": true,
+  "limit": 2,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 1,
+  "sessions": [
+   {
+    "agent": "codex",
+    "at": "2026-11-16T11:00:09+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "codex:019a0000-0000-7000-8000-0000000000c1",
+    "reply": "The open questions are in notes.md.",
+    "state": null,
+    "stopped": null,
+    "title": "Collect the open questions into notes"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-11-16T10:00:04+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "claude-code:44444444-0000-4000-8000-000000000002",
+    "reply": null,
+    "state": "error",
+    "stopped": "usage_limit",
+    "title": "Rename the photos by the date taken"
+   }
+  ],
+  "total": 5
+ },
+ "sessions?limit=200": {
+  "complete": true,
+  "limit": 200,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "sessions": [
+   {
+    "agent": "codex",
+    "at": "2026-11-16T12:00:30+00:00",
+    "by_agent": true,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "codex:019a0000-0000-7000-8000-0000000000c2",
+    "reply": "Three questions are still open.",
+    "state": null,
+    "stopped": null,
+    "title": "Summarise the open questions for the release notes"
+   },
+   {
+    "agent": "codex",
+    "at": "2026-11-16T11:00:09+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "codex:019a0000-0000-7000-8000-0000000000c1",
+    "reply": "The open questions are in notes.md.",
+    "state": null,
+    "stopped": null,
+    "title": "Collect the open questions into notes"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-11-16T10:00:04+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "claude-code:44444444-0000-4000-8000-000000000002",
+    "reply": null,
+    "state": "error",
+    "stopped": "usage_limit",
+    "title": "Rename the photos by the date taken"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-11-16T09:00:09+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/proj",
+    "place": "proj",
+    "project": "<pid>",
+    "ref": "claude-code:44444444-0000-4000-8000-000000000001",
+    "reply": "The plan is written in docs/plan.md, with the three steps we agreed.",
+    "state": null,
+    "stopped": null,
+    "title": "Write the plan for the sync module"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-10-01T10:00:04+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "claude-code:44444444-0000-4000-8000-000000000003",
+    "reply": null,
+    "state": null,
+    "stopped": "usage_limit",
+    "title": "Sort the receipts into folders"
+   }
+  ],
+  "total": 5
+ },
+ "sessions?q=": {
+  "complete": true,
+  "limit": 50,
+  "now": "2026-11-17T06:00:00+00:00",
+  "offset": 0,
+  "sessions": [
+   {
+    "agent": "codex",
+    "at": "2026-11-16T12:00:30+00:00",
+    "by_agent": true,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "codex:019a0000-0000-7000-8000-0000000000c2",
+    "reply": "Three questions are still open.",
+    "state": null,
+    "stopped": null,
+    "title": "Summarise the open questions for the release notes"
+   },
+   {
+    "agent": "codex",
+    "at": "2026-11-16T11:00:09+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "codex:019a0000-0000-7000-8000-0000000000c1",
+    "reply": "The open questions are in notes.md.",
+    "state": null,
+    "stopped": null,
+    "title": "Collect the open questions into notes"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-11-16T10:00:04+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "claude-code:44444444-0000-4000-8000-000000000002",
+    "reply": null,
+    "state": "error",
+    "stopped": "usage_limit",
+    "title": "Rename the photos by the date taken"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-11-16T09:00:09+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/proj",
+    "place": "proj",
+    "project": "<pid>",
+    "ref": "claude-code:44444444-0000-4000-8000-000000000001",
+    "reply": "The plan is written in docs/plan.md, with the three steps we agreed.",
+    "state": null,
+    "stopped": null,
+    "title": "Write the plan for the sync module"
+   },
+   {
+    "agent": "claude-code",
+    "at": "2026-10-01T10:00:04+00:00",
+    "by_agent": false,
+    "folder": "<home>/work/loose",
+    "place": "loose",
+    "project": null,
+    "ref": "claude-code:44444444-0000-4000-8000-000000000003",
+    "reply": null,
+    "state": null,
+    "stopped": "usage_limit",
+    "title": "Sort the receipts into folders"
+   }
+  ],
+  "total": 5
+ }
+}

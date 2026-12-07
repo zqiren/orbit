@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Orbit",
+    "description": "Carries this project's context between agents: the project's memory loads at the start of a session, \"continue\" picks up the latest session from any agent, and a round that changed files ends with a record step."
+  }
+}

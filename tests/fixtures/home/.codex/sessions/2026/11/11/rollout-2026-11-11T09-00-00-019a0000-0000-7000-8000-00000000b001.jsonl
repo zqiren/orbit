@@ -1,0 +1,6 @@
+{"type": "session_meta", "timestamp": "2026-11-11T09:00:00Z", "payload": {"id": "019a0000-0000-7000-8000-00000000b001", "cwd": "{HOME}/work/鲸鱼笔记", "originator": "codex_cli_rs", "cli_version": "0.0.0-fixture", "timestamp": "2026-11-11T09:00:00Z"}}
+{"type": "response_item", "timestamp": "2026-11-11T09:00:01Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "<environment_context>\n  <cwd>fixture</cwd>\n</environment_context>"}, {"type": "input_text", "text": "整理本周的读书笔记，按主题分组"}]}}
+{"type": "response_item", "timestamp": "2026-11-11T09:03:00Z", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "已按五个主题分组。"}]}}
+{"type": "response_item", "timestamp": "2026-11-11T09:04:00Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "好的，再把 README 里的目录更新一下"}]}}
+{"type": "response_item", "timestamp": "2026-11-11T09:05:00Z", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "目录已更新。"}]}}
+{"type": "event_msg", "timestamp": "2026-11-11T09:03:01Z", "payload": {"type": "task_complete"}}

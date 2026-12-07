@@ -1,0 +1,3 @@
+{"type": "session_meta", "timestamp": "2026-09-20T09:00:00Z", "payload": {"id": "019a0000-0000-7000-8000-00000000b004", "cwd": "{HOME}/work/鲸鱼笔记", "originator": "codex_cli_rs", "cli_version": "0.0.0-fixture", "timestamp": "2026-09-20T09:00:00Z"}}
+{"type": "response_item", "timestamp": "2026-09-20T09:00:01Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "<environment_context>\n  <cwd>fixture</cwd>\n</environment_context>"}, {"type": "input_text", "text": "列出所有没有标签的笔记，按 2025 年分组"}]}}
+{"type": "event_msg", "timestamp": "2026-09-20T09:00:10Z", "payload": {"type": "error", "message": "You've hit your usage limit."}}

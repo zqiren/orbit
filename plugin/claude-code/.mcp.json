@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "orbit": {
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "exec \"$HOME/.local/bin/orbit\" mcp claude-code"
+      ]
+    }
+  }
+}

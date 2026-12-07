@@ -1,0 +1,4 @@
+{"type": "session_meta", "timestamp": "2026-11-12T09:00:00Z", "payload": {"id": "019a0000-0000-7000-8000-00000000b002", "cwd": "{HOME}/work/鲸鱼笔记", "originator": "codex_cli_rs", "cli_version": "0.0.0-fixture", "timestamp": "2026-11-12T09:00:00Z"}}
+{"type": "response_item", "timestamp": "2026-11-12T09:00:01Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "<environment_context>\n  <cwd>fixture</cwd>\n</environment_context>"}, {"type": "input_text", "text": "给每个主题写一段 3 句话的摘要"}]}}
+{"type": "response_item", "timestamp": "2026-11-12T09:04:00Z", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "五段摘要已写好。"}]}}
+{"type": "event_msg", "timestamp": "2026-11-12T09:04:01Z", "payload": {"type": "task_complete"}}

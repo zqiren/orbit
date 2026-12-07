@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The toast with its Undo (bits.tsx), for the project page and the memory reader. Drawn in the page's
+   root (.of), beside the page column, so it is fixed to the window whatever the column does. */
+.of > .pj-toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 12px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; z-index: 40;
+  background: var(--ink); color: var(--card); font-size: 12.5px; max-width: calc(100% - 32px); overflow-wrap: anywhere;
+  opacity: 0; pointer-events: none; transition: opacity .16s, translate .16s; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .35); }
+.of > .pj-toast[data-show="true"] { opacity: 1; translate: -50% 0; }
+.of > .pj-toast code { font: 11.5px var(--mono); opacity: .72; min-width: 0; }
+.of > .pj-toast .mark { background: #fff; }
+.of > .pj-toast[data-undo="true"] { pointer-events: auto; }
+.of > .pj-toast button { margin: -4px -6px -4px 4px; padding: 4px 8px; border-radius: 7px; font-weight: 500; color: inherit; background: color-mix(in srgb, var(--card) 16%, transparent); }
+.of > .pj-toast button:hover { background: color-mix(in srgb, var(--card) 26%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .of > .pj-toast { transition: none !important; }
+}

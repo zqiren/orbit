@@ -1,0 +1,908 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---------------------------------------------------------------- surfaces
+     A three-step depth ladder. Before this, `--color-card` was never defined
+     while `bg-card` was used 51× across 20 files — Tailwind v4 derives colour
+     utilities from `--color-*`, so every one of those classes emitted NO CSS
+     and every "card" in the app rendered transparent. That, plus a 2/255 gap
+     between the canvas and the sidebar, is why the whole UI read as one flat
+     sheet with 1px borders doing all the separation work.
+
+     Material weight now encodes hierarchy (Apple HIG: heavier materials
+     separate structural regions, lighter ones carry content):
+
+       nav       #E8EBF0   global nav column — heaviest chrome
+       sidebar   #F0F3F7   secondary list column (sessions) + subtle fills
+       background#F4F6F9   canvas — the surface card-lists sit ON
+       card      #FFFFFF   content — lifts off the canvas; also chat "paper"
+       elevated  #FFFFFF   modals/popovers — above a scrim, not the canvas
+
+     The three columns now step: nav -> sidebar -> card. Before this, the
+     project column and the session column were BOTH `bg-sidebar` — the same
+     token, not merely a similar tone — and the chat pane set no background at
+     all, so it inherited the canvas and owned no surface of its own.
+
+     Reading surfaces and card-list surfaces want opposite treatments, which is
+     why `card` serves both: chat is white PAPER, while Workbench/Calendar keep
+     the grey canvas so their white cards still lift off it.
+
+     `card` and `elevated` are the same value in light mode but are kept
+     distinct: they answer to different backdrops (canvas vs. scrim) and are
+     the hook a dark theme would diverge on.
+
+     The chrome greys carry a deliberate slate (blue) cast — R < G < B — to
+     harmonize with the blue accent. The previous set was violet-cast
+     (R = G < B, e.g. nav #E9E9EF), which read purple next to any true blue.
+     Keep the R < G < B ordering when retuning any surface below. */
+  --color-nav: #E8EBF0;
+  --color-background: #F4F6F9;
+  --color-sidebar: #F0F3F7;
+  --color-card: #FFFFFF;
+  --color-elevated: #FFFFFF;
+  /* Row hover/selection tints. Each must read clearly against the surface it
+     sits on, so the nav column needs its own: `card-hover` is only ~3 levels
+     off `nav` and would be invisible there. Used at full strength for the
+     selected row and at /50 for hover, matching the existing pattern. */
+  --color-card-hover: #E4E8EE;
+  --color-nav-hover: #DAE0E9;
+  --color-border: #E1E5EA;
+
+  /* ------------------------------------------------------------------- text
+     A three-step ladder with checked contrast against the canvas (#F4F6F9):
+       primary   #18181B   15.9:1  — body and headings
+       secondary #6E6E78    4.6:1  — AA for normal text (was #71717A = 4.2:1,
+                                     which failed AA even on the old lighter
+                                     canvas, and would have dropped to 4.0:1)
+       muted     #8A8A94    3.1:1  — AA-large / non-text only; reserve for
+                                     timestamps, counts and de-emphasised
+                                     metadata, never for body copy */
+  --color-primary: #18181B;
+  --color-secondary: #6E6E78;
+  --color-muted: #8A8A94;
+
+  /* Codex-style azure. Deliberately bright: it carries fills (buttons, pills,
+     badges) well but is only ~2.9:1 on white as TEXT — if small accent links
+     ever need a boost, the fix is a darker text-accent token (two-tone, the
+     way ChatGPT pairs #539AF8 fills with darker link text), not darkening
+     this fill value. */
+  --color-accent: #539AF8;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-idle: #8A8A94;
+
+  /* ------------------------------------------------------------- role tokens
+     Named for WHAT a surface is doing rather than its depth, so a theme can
+     restyle one role (e.g. tint selection with the accent) without touching
+     every other use of the base token. In light mode each one is EXACTLY the
+     base token or literal its call sites used before, so light renders
+     unchanged; the dark block below sets them all explicitly. */
+  --color-selected: var(--color-card-hover);       /* selected row on canvas/sidebar */
+  --color-nav-selected: var(--color-nav-hover);    /* selected row on the nav column */
+  --color-session-selected: var(--color-card-hover); /* selected session row (item 157: apart from the white New session row) */
+  --color-selected-text: var(--color-primary);
+  --color-segment-on: var(--color-card);           /* segmented control "on" chip */
+  --color-segment-on-text: var(--color-primary);
+  --color-tab-active: var(--color-primary);        /* underline tab: text + rule */
+  --color-bubble: color-mix(in srgb, var(--color-accent) 8%, var(--color-card)); /* user chat bubble: accent-soft (owner, 2026-11-04) */
+  --color-bubble-text: var(--color-primary);
+  --color-send: var(--color-accent);               /* composer send glyph */
+  --color-link: var(--color-accent);               /* link text in markdown */
+  --color-soft-button: var(--color-card-hover);    /* filled secondary button (settings Back) */
+  --color-soft-button-hover: var(--color-nav-hover);
+  --color-warning-surface: #FFFBF0;                /* tinted warning panel */
+  --color-warning-text: #B45309;                   /* small warning text */
+  --color-error-surface: #FEF2F2;                  /* tinted error row/hover */
+  --color-error-text: #B91C1C;                     /* small error text, status dots */
+  /* Spec 145: readable status hues for small text, dots and glyphs. The fills
+     above (success/warning/error/accent) read at ~2-2.9:1 on light surfaces;
+     these reach >= 4.5:1 on every light surface. */
+  --color-success-text: #15803D;                   /* small success text, status dots */
+  --color-accent-text: #2563EB;                    /* blue status dots + glyphs */
+  --color-warning-dot: #D97706;                    /* pin switcher "low" dot (brighter, apart from red) */
+  --color-qr-surface: var(--color-background);     /* QR quiet zone; must stay light */
+  --color-logo-ink: #1a1a2e;                       /* logo stem + leaf; applied on dark only */
+  --color-logo-tile: #FFFFFF;                      /* tile behind logo + agent marks; dark only */
+
+  /* ------------------------------------------------------------------ radius
+     One ladder, slightly softer than Tailwind's default, replacing the five
+     competing scales (`rounded-lg` ×147, `md` ×35, `[6px]` ×18, `[10px]` ×4,
+     `[4px]` ×1). Retuning here rather than rewriting call sites means the 147
+     `rounded-lg` uses move as a set. The arbitrary values map EXACTLY onto
+     steps below, so migrating them off is a no-op visually. */
+  --radius-xs: 4px;   /* was rounded-[4px] */
+  --radius-sm: 6px;   /* was rounded-[6px] */
+  --radius-md: 8px;
+  --radius-lg: 10px;  /* was rounded-[10px] */
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  /* -------------------------------------------------------------- type scale
+     Tracking is size-specific by design: letters read too far apart as they
+     grow, and too tight as they shrink. A single global `letter-spacing` is
+     therefore wrong somewhere by definition.
+
+     Sizes and line-heights are deliberately UNCHANGED — `text-sm` (×282) and
+     `text-xs` (×236) are load-bearing across the app, and re-scaling them
+     would resize 518 sites. Only tracking is added, so this is an optical
+     correction, not a layout change.
+
+     Explicit uppercase micro-labels still override with `tracking-wide`;
+     letter-spacing utilities sort after font-size utilities, so they win. */
+  --text-3xs: 9px;
+  --text-3xs--line-height: 1.4;
+  --text-3xs--letter-spacing: 0.02em;
+
+  --text-2xs: 10px;
+  --text-2xs--line-height: 1.4;
+  --text-2xs--letter-spacing: 0.015em;
+
+  /* ------------------------------------------------------------------ depth
+     Edge shading, so the shell and the project read as stacked layers rather
+     than as regions that merely abut: `panel` is a RAISED surface casting onto
+     what's behind it, used at the shell -> project boundary so the project
+     lifts off the shell. (Spec 137's folder shell retired the inward `well`
+     the session inset wore: the session list is now part of the project
+     column, a tint and nothing else.)
+
+     Kept deliberately faint: this should register as depth, not as a drop
+     shadow you can point at. */
+  --shadow-panel: -1px 0 12px -4px rgb(0 0 0 / 0.10);
+
+  --text-xs--letter-spacing: 0.005em;
+  --text-sm--letter-spacing: 0em;
+  --text-base--letter-spacing: -0.005em;
+  --text-lg--letter-spacing: -0.01em;
+  --text-xl--letter-spacing: -0.015em;
+  --text-2xl--letter-spacing: -0.02em;
+  /* Latin glyphs render in Geist / JetBrains Mono (unchanged). CJK glyphs,
+     which those Latin-only faces don't cover, fall through to a professional
+     system Chinese font — PingFang SC (Apple), Microsoft YaHei (Windows),
+     Source Han / Noto Sans SC (Linux). System fonts only: no CDN, works
+     offline and in China, consistent with the self-hosted-Latin approach. */
+  --font-sans: 'Geist', 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans SC', ui-monospace, monospace;
+}
+
+/* ------------------------------------------------------------ dark: Graphite
+   The theme is `data-theme="dark"` on <html>, stamped before first paint by
+   the inline script in index.html and kept in step by hooks/useTheme.ts
+   (System / Light / Dark, per device in localStorage['orbital.theme']).
+
+   Dark mode is only a re-definition of the tokens above — every `bg-card`,
+   `text-primary`, `border-border` themes itself. EVERY dark colour lives in the
+   block below — components carry no dark literals; where a component needs a
+   colour that differs only on dark it uses a role token (`--color-selected`,
+   `--color-bubble`, …), so retuning the palette is an edit to this block
+   alone. The `dark:` variant keys off the same attribute, not the media
+   query, so a user who picked Light on a dark OS gets light everywhere.
+
+   The depth ladder is preserved and inverted the way dark UIs layer: surfaces
+   get LIGHTER as they come forward (nav < sidebar < canvas < card <
+   elevated), so `card` and `elevated` finally diverge here, as the comment
+   above anticipated. The R < G < B slate cast is kept on every surface. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-nav: #111317;
+  --color-sidebar: #16191D;
+  --color-background: #1A1D22;
+  --color-card: #1E2126;
+  --color-elevated: #262A30;
+  --color-card-hover: #2A2E35;
+  --color-nav-hover: #23272E;
+  --color-border: #2D3138;
+
+  --color-primary: #E8EAED;
+  --color-secondary: #A3A7AF;
+  --color-muted: #7F848D;
+  --color-idle: #7F848D;
+
+  /* Accent stays the same FILL. The status FILLS are unchanged; as small text
+     or dots they drop below 4.5:1 here too (red: 4.29 on card, 3.83 on
+     elevated), so small text and dots use the *-text tokens below. */
+
+  /* Role tokens (see the light definitions in @theme). Palette "1a —
+     Graphite + accent states": the surfaces above stay neutral and colour
+     goes only where it carries meaning — selection, the active tab, your own
+     messages, links and inline code take an azure tint; agents carry their
+     brand colour (SubAgentStatusBar chips, the author line in ChatMessage).
+     Plain grey Graphite read as dull in review; this keeps long reading
+     calm while the state of the screen is visible at a glance. */
+  --color-selected: rgb(83 154 248 / 0.16);
+  --color-nav-selected: rgb(83 154 248 / 0.16);
+  --color-session-selected: rgb(83 154 248 / 0.16);
+  --color-selected-text: #D6E7FF;
+  --color-segment-on: rgb(83 154 248 / 0.22);
+  --color-segment-on-text: #D6E7FF;
+  --color-tab-active: #539AF8;
+  --color-bubble: color-mix(in srgb, var(--color-accent) 12%, var(--color-card));
+  --color-bubble-text: #E8EAED;
+  --color-send: #6FAEFB;
+  --color-link: #7DB4FB;
+  --color-code-surface: rgb(83 154 248 / 0.12);
+  --color-code-text: #A9CCFF;
+  /* nav-hover is DARKER than card-hover here, so the light pairing would
+     dim the button on hover; step up to the border tone instead. */
+  --color-soft-button: #2A2E35;
+  --color-soft-button-hover: #2D3138;
+  --color-warning-surface: rgb(245 158 11 / 0.10);
+  --color-warning-text: #FBBF24;
+  --color-error-surface: rgb(239 68 68 / 0.12);
+  --color-error-text: #F87171;
+  --color-success-text: #4ADE80;
+  --color-accent-text: #539AF8;
+  --color-warning-dot: #FBBF24;
+  --color-qr-surface: #FFFFFF;
+  --color-logo-ink: #E8EAED;
+  --color-logo-tile: #FFFFFF;
+
+  /* Light-mode shadows (black at 10–13%) vanish against a dark canvas. */
+  --shadow-panel: -1px 0 14px -4px rgb(0 0 0 / 0.5);
+}
+
+/* Self-hosted fonts (woff2, latin subset). Bundled under web/public/fonts so
+   the app does not depend on the Google Fonts CDN at runtime (unreliable in
+   some regions, e.g. China). Weights: 400 Regular, 500 Medium, 600 Semibold. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/geist-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/geist-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/geist-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-600.woff2') format('woff2');
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-primary);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------- window chrome
+   The macOS desktop shell runs pywebview frameless (agent_os/desktop/main.py),
+   which on macOS is not actually a frameless window: it keeps the titled style
+   mask but makes the titlebar transparent and lets the SPA render underneath,
+   so the traffic lights float over the app's own top-left corner and there is
+   no separate grey system bar.
+
+   No interactive control may sit in that band. Not because the native titlebar
+   claims it — a transparent titlebar is hit-transparent, which is exactly what
+   left the window undraggable in v0.8.0–v0.9.0 (bug #60) — but because the fix
+   for that covers the band with a native drag strip
+   (install_titlebar_drag_strip in agent_os/desktop/main.py), and that strip
+   sits above the page and swallows the clicks. Reserving the gutter is what
+   keeps anything clickable out from under it.
+   Panes pad themselves by this amount rather than one shared wrapper doing it,
+   so each pane's own surface colour fills its own slice of the band (the nav
+   column is a heavier material than the content pane; one wrapper would paint
+   a single flat strip across both and flatten that distinction).
+
+   0 everywhere else: Windows keeps its native frame — WebView2 has no
+   transparent-titlebar equivalent — and the relay/mobile browser has no window
+   chrome at all, so both stay byte-identical to before. */
+:root {
+  --titlebar-h: 0px;
+}
+
+:root[data-chrome="mac-inline"] {
+  --titlebar-h: 28px;
+}
+
+.pt-titlebar {
+  padding-top: var(--titlebar-h);
+}
+
+/* Band fill for panes that don't otherwise paint a background of their own.
+   Scoped to the attribute rather than applied as a plain `bg-*` utility so
+   that off macOS these classes resolve to nothing at all and the non-mac
+   render stays byte-identical — <main> currently paints no background, and
+   giving it one unconditionally would recolour the strip around the
+   sandbox-warning banner on the project route. */
+:root[data-chrome="mac-inline"] .titlebar-band-card {
+  background-color: var(--color-card);
+}
+
+:root[data-chrome="mac-inline"] .titlebar-band-canvas {
+  background-color: var(--color-background);
+}
+
+/* Spec 137 (the folder shell): on desktop and narrow windows the project is a
+   tinted column at the left edge of <main> (260px, 220 below the dock
+   threshold — ProjectDetail picks the same split in JS). The band above it
+   takes the column's tint so the column runs to the top of the window like
+   the nav, instead of starting under a white strip. */
+:root[data-chrome="mac-inline"] .titlebar-band-card:has(.project-column) {
+  background-image: linear-gradient(to right, var(--color-sidebar) 260px, transparent 260px);
+}
+@media (max-width: 1199px) {
+  :root[data-chrome="mac-inline"] .titlebar-band-card:has(.project-column) {
+    background-image: linear-gradient(to right, var(--color-sidebar) 220px, transparent 220px);
+  }
+}
+
+/* ------------------------------------------------- native control suppression
+   `appearance: none` hands us the BOX of an input but not the widgets WebKit
+   paints inside it: `type="time"` keeps its picker indicator and `type="number"`
+   its spin buttons. In the schedule row that left the TIME field wearing a
+   system glyph beside two menus wearing our own chevron — three controls, two
+   idioms.
+
+   Opt-in via a class rather than a bare `input[type=…]` selector: the shared
+   FIELD look is worn by the automation form and the schedule row, and screens
+   that never asked for this (the budget sentence, the pricing table) keep the
+   native steppers their users may be relying on.
+
+   No replacement icon for the time field on purpose. A chevron says "opens a
+   menu" and earns its place; a clock would say only "this is a time", which is
+   what the TIME label above it already says. Suppressing the glyph makes the
+   field read as what it is — a text field you type into. */
+.field-native-none::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.field-native-none::-webkit-inner-spin-button,
+.field-native-none::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.2s ease-out;
+}
+
+/* First-run hero entrance: a short rise, not the modal sheet's full-height
+   slide above. `both` holds the from-state until the animation starts, so the
+   block never paints at rest and then jumps. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-rise-in {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Composer stop button, cancelling state. A dash running around a STATIONARY
+   outline — deliberately not `animate-spin`. The glyph's ring used to be a
+   circle, which is rotation-invariant, so spinning the whole SVG was
+   invisible; the ring is now a rounded square, and rotating that visibly
+   wobbles the silhouette. Driving stroke-dashoffset instead keeps the shape
+   nailed in place while the arc travels, which is what StopGlyph's
+   never-changes-silhouette rule was always after. Paired with
+   `pathLength="100"` so the dash array is in percent and the geometry needs no
+   perimeter maths. */
+@keyframes stop-arc-travel {
+  to { stroke-dashoffset: -100; }
+}
+
+.animate-stop-arc {
+  animation: stop-arc-travel 1.15s linear infinite;
+}
+
+/* ---------------------------------------------------------- accessibility
+   Three independent user signals, none of which the app honoured globally
+   before (only 13 `motion-reduce:` variants in 2 files). */
+
+/* Reduced motion is NOT "no feedback" — it means a gentler, non-vestibular
+   equivalent. Movement (transform) is dropped; opacity/colour cross-fades are
+   deliberately KEPT, because they still carry state changes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color,
+      fill, stroke !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-slide-up,
+  .animate-rise-in {
+    animation: none;
+  }
+}
+
+/* Translucent chrome becomes frosty/solid rather than blurred. */
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--color-card) !important;
+  }
+}
+
+/* Near-solid surfaces with defined, contrasting borders. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #9A9AA3;
+    --color-secondary: #45454E;
+    --color-muted: #52525B;
+  }
+
+  /* The same push, toward the light end, for Graphite. */
+  :root[data-theme="dark"] {
+    --color-border: #5A606A;
+    --color-secondary: #C4C8CF;
+    --color-muted: #A3A7AF;
+  }
+}
+
+/* ------------------------------------------------------------ Float surfaces
+   The raised-layer look decided on the Workbench (spec 154, "Float"): a card
+   is a white layer on its own plane, carried by a layered soft shadow and a
+   1px inner top highlight. No 1px stroke and no grey fill. Dark mode uses the
+   elevated colour with deeper shadows. workbench.css aliases these tokens, so
+   the Workbench and every other card share one recipe.
+
+     .surface-float         card that is clicked: rises 3px on hover
+     .surface-float-static  card or panel that is not clicked: no lift
+     .surface-float-pop     popover, menu or dialog: stronger shadow, radius 12
+     .surface-float-focus   add to a composer: the accent glow while focused
+     .surface-float-nested  add to a layer that sits on another layer or in a
+                            tight list (rows in a card or dialog): only the
+                            near shadow, so neighbours don't haze together
+
+   The shadow travels in `--tw-shadow`, so Tailwind's ring utilities (focus
+   rings, a selected ring) stack on top of it instead of replacing it.
+   To revert one surface, swap the class back for its old border/bg/shadow
+   utilities; nothing else depends on it. */
+:root {
+  --float-layer: var(--color-card);
+  --float-shadow: 0 2px 2px rgb(0 0 0 / .02), 0 4px 14px rgb(0 0 0 / .04), 0 22px 50px rgb(0 0 0 / .07), inset 0 1px 0 rgb(255 255 255 / .8);
+  --float-shadow-hover: 0 2px 2px rgb(0 0 0 / .02), 0 8px 20px rgb(0 0 0 / .05), 0 32px 64px rgb(0 0 0 / .09), inset 0 1px 0 rgb(255 255 255 / .8);
+  --float-shadow-pop: 0 2px 4px rgb(0 0 0 / .04), 0 16px 40px rgb(0 0 0 / .14);
+  --float-shadow-nested: 0 1px 2px rgb(0 0 0 / .04), 0 3px 10px rgb(0 0 0 / .05), inset 0 1px 0 rgb(255 255 255 / .8);
+  --float-shadow-nested-hover: 0 1px 2px rgb(0 0 0 / .04), 0 6px 16px rgb(0 0 0 / .08), inset 0 1px 0 rgb(255 255 255 / .8);
+  --float-focus: 0 0 0 3px color-mix(in oklab, var(--color-accent) 18%, transparent);
+}
+:root[data-theme="dark"] {
+  --float-layer: var(--color-elevated);
+  --float-shadow: 0 2px 3px rgb(0 0 0 / .45), 0 16px 48px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .06);
+  --float-shadow-hover: 0 3px 6px rgb(0 0 0 / .45), 0 26px 64px rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .07);
+  --float-shadow-pop: 0 2px 4px rgb(0 0 0 / .4), 0 16px 40px rgb(0 0 0 / .55);
+  --float-shadow-nested: 0 1px 2px rgb(0 0 0 / .35), 0 4px 12px rgb(0 0 0 / .28), inset 0 1px 0 rgb(255 255 255 / .05);
+  --float-shadow-nested-hover: 0 2px 4px rgb(0 0 0 / .4), 0 8px 20px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .06);
+}
+@layer components {
+  .surface-float,
+  .surface-float-static,
+  .surface-float-pop {
+    background-color: var(--float-layer);
+    border-radius: 14px;
+    --tw-shadow: var(--float-shadow);
+    box-shadow: var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  }
+  .surface-float-pop {
+    border-radius: 12px;
+    --tw-shadow: var(--float-shadow-pop);
+  }
+  .surface-float {
+    transition: transform .15s ease-out, box-shadow .15s ease-out;
+  }
+  .surface-float:hover {
+    transform: translateY(-3px);
+    --tw-shadow: var(--float-shadow-hover);
+  }
+  .surface-float-nested {
+    --tw-shadow: var(--float-shadow-nested);
+  }
+  .surface-float.surface-float-nested:hover {
+    transform: translateY(-1px);
+    --tw-shadow: var(--float-shadow-nested-hover);
+  }
+  .surface-float-focus:focus-within {
+    --tw-shadow: var(--float-focus), var(--float-shadow);
+  }
+  @media (hover: none) {
+    .surface-float:hover { transform: none; --tw-shadow: var(--float-shadow); }
+    .surface-float.surface-float-nested:hover { --tw-shadow: var(--float-shadow-nested); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .surface-float { transition: none; }
+    .surface-float:hover, .surface-float.surface-float-nested:hover { transform: none; }
+  }
+}
+/* High-contrast users asked for defined edges; give the layers a hairline back. */
+@media (prefers-contrast: more) {
+  .surface-float, .surface-float-static, .surface-float-pop { outline: 1px solid var(--color-border); }
+}
+
+/* ------------------------------------------- Float: panel edges and bubbles
+   The project column and the docked right panel keep their full height and
+   tint; the edge toward the chat casts a soft directional shadow instead of a
+   1px line (owner's "Edge", 2026-11-04). The overlay drawer (phone bottom
+   sheet, narrow-window slide-out) drops its line the same way. The user
+   bubble keeps its tint and gets a two-layer near shadow (Float-light): small
+   blur radii, no filter, no hover transform, so long chats scroll the same in
+   WebKit (measured: no change in frame times against the unshadowed bubble).
+   Unlayered on purpose: these must beat the border/shadow utilities on the
+   same nodes. */
+:root {
+  --float-edge-right: 1px 0 3px -1px rgb(0 0 0 / .05), 8px 0 24px -12px rgb(0 0 0 / .16);
+  --float-edge-left: -1px 0 3px -1px rgb(0 0 0 / .05), -8px 0 24px -12px rgb(0 0 0 / .16);
+  --float-drawer-up: 0 -2px 4px rgb(0 0 0 / .04), 0 -16px 40px rgb(0 0 0 / .14);
+  --float-drawer-left: -2px 0 4px rgb(0 0 0 / .04), -16px 0 40px rgb(0 0 0 / .14);
+  --float-bubble: 0 1px 1px rgb(0 0 0 / .03), 0 2px 6px rgb(0 0 0 / .05), inset 0 1px 0 rgb(255 255 255 / .6);
+}
+/* Dark: black on a near-black chat needs more weight to read as a layer — a
+   denser near band plus a wider falloff, still without a hard line. */
+:root[data-theme="dark"] {
+  --float-edge-right: 1px 0 2px rgb(0 0 0 / .45), 4px 0 10px -2px rgb(0 0 0 / .5), 16px 0 36px -12px rgb(0 0 0 / .8);
+  --float-edge-left: -1px 0 2px rgb(0 0 0 / .45), -4px 0 10px -2px rgb(0 0 0 / .5), -16px 0 36px -12px rgb(0 0 0 / .8);
+  --float-drawer-up: 0 -2px 4px rgb(0 0 0 / .4), 0 -16px 40px rgb(0 0 0 / .55);
+  --float-drawer-left: -2px 0 4px rgb(0 0 0 / .4), -16px 0 40px rgb(0 0 0 / .55);
+  --float-bubble: 0 1px 1px rgb(0 0 0 / .3), 0 2px 6px rgb(0 0 0 / .3), inset 0 1px 0 rgb(255 255 255 / .05);
+}
+.float-panel-column { position: relative; z-index: 1; box-shadow: var(--float-edge-right); }
+.float-panel-dock:not([data-maximized="true"]) { border-left-width: 0; z-index: 1; box-shadow: var(--float-edge-left); }
+.float-panel-drawer { border-width: 0; box-shadow: var(--float-drawer-up); }
+@media (min-width: 768px) {
+  .float-panel-drawer { box-shadow: var(--float-drawer-left); }
+}
+/* Closed, the drawer waits just off-screen; its shadow would bleed back over
+   the chat's edge, so it casts none until it opens. */
+.float-panel-drawer[aria-hidden="true"] { box-shadow: none; }
+.float-bubble { box-shadow: var(--float-bubble); }
+
+/* Document reading surface ("Page", owner 2026-11-04). Text, markdown and
+   code read on an inset white page, a Float static card inside the panel;
+   PDF and Office pages sit straight on the panel tint. Marker classes in the
+   previews: .doc-sheet (text, markdown and code scroller), .doc-desk (PDF and
+   image scroller). --doc-desk is also read by the DOCX frame (DocxPreview),
+   which cannot inherit the app's CSS. Code wells inside markdown keep their
+   own tint. */
+:root { --doc-desk: var(--color-background); }
+.doc-sheet {
+  margin: 14px; border-radius: 12px; background-color: var(--float-layer); box-shadow: var(--float-shadow);
+}
+.doc-desk { background-color: transparent; }
+/* The Browser view's viewport takes the same Page treatment: an inset white
+   card under the address line, which stays on the panel tint. Only the frame
+   around the mirror changes; the annotation overlay is inset-0 inside it. */
+.browser-sheet {
+  margin: 12px 14px 4px; border-radius: 12px; background-color: var(--float-layer); box-shadow: var(--float-shadow);
+}
+
+/* Markdown content styles for agent messages */
+.markdown-content {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-primary);
+}
+
+.markdown-content p {
+  margin-bottom: 0.5em;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  line-height: 1.3;
+}
+
+.markdown-content h1 { font-size: 1.25em; }
+.markdown-content h2 { font-size: 1.125em; }
+.markdown-content h3 { font-size: 1em; }
+
+.markdown-content h1:first-child,
+.markdown-content h2:first-child,
+.markdown-content h3:first-child {
+  margin-top: 0;
+}
+
+.markdown-content strong {
+  font-weight: 600;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-content ul { list-style-type: disc; }
+.markdown-content ol { list-style-type: decimal; }
+
+.markdown-content li {
+  margin-bottom: 0.25em;
+}
+
+.markdown-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  /* code-surface / code-text are set on dark only (palette 1a); light keeps
+     the sidebar fill and inherited text. */
+  background: var(--color-code-surface, var(--color-sidebar));
+  color: var(--color-code-text, inherit);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}
+
+/* InlineMarkdown (an ask's question): bold reads one step above the line's
+   own weight, code is a quiet neutral tint at the line's size (no border). */
+.inline-md strong { font-weight: 600; }
+.inline-md code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-muted) 13%, transparent);
+  color: inherit;
+}
+.inline-md a { color: var(--color-link); text-decoration: underline; text-underline-offset: 2px; }
+
+.markdown-content pre {
+  background: var(--color-sidebar);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  margin-bottom: 0.5em;
+}
+
+.markdown-content pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.5em;
+  font-size: 0.8125rem;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid var(--color-border);
+  padding: 0.375em 0.625em;
+  text-align: left;
+}
+
+.markdown-content th {
+  background: var(--color-sidebar);
+  font-weight: 600;
+}
+
+.markdown-content hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 0.75em 0;
+}
+
+.markdown-content a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid var(--color-border);
+  padding-left: 0.75em;
+  color: var(--color-secondary);
+  margin-bottom: 0.5em;
+}
+
+/* ------------------------------------------- chat <-> settings transition
+   Opening project settings morphs the project header into the settings
+   toolbar instead of cutting to a page with a bar of its own: both carry
+   `vt-project-header`, the project title and the toolbar's parent crumb both
+   carry `vt-project-title`, and `withViewTransition` (utils/viewTransition.ts)
+   wraps the route change. The header group shrinks from the full header
+   (title row + triggers + tabs) to the 52px toolbar, clipping as it goes, the
+   title glides into the crumb and Back slides in. The page bodies share
+   `vt-project-body` so they swap in sequence — old out, then new up — rather
+   than cross-dissolving two screens of text into each other; naming them also
+   keeps the rest of the app (the root group) still.
+   The fold happens only where a header exists to fold: the phone and global
+   settings. On desktop and narrow windows (spec 137, the folder shell) the
+   project column stays put and carries no names, so only the right area
+   (`vt-project-body`) swaps — old out, new up.
+   Where the API is missing the switch stays instant; reduced motion skips it
+   in JS. */
+.vt-project-header { view-transition-name: project-header; }
+.vt-project-title { view-transition-name: project-title; }
+.vt-settings-back { view-transition-name: settings-back; }
+.vt-project-body { view-transition-name: project-body; }
+
+/* The project body clips its overlay sheets (closed ones wait just below it).
+   `clip`, unlike `hidden`, cannot be scrolled by focus, scroll-into-view or a
+   phone keyboard, so a closed sheet never rises into view; `hidden` stays as
+   the fallback for a WebKit without `clip`. */
+.project-body-clip {
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* The chat's session heading (spec 137 follow-up): the messages scroll under
+   a 16px fade below it. Written as a plain gradient on purpose — Tailwind v4's
+   `bg-linear-to-b … to-transparent` interpolates in oklab, and WebKit (the
+   packaged app's WKWebView, Safari) renders that as a dark grey band. */
+/* The fade the messages scroll under: below the session heading, or below
+   the sub-agent line when workers are running (that line paints over the
+   heading's fade, so only one shows). */
+.session-heading::after,
+.sub-agent-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--color-card), rgb(from var(--color-card) r g b / 0));
+}
+
+/* Spec 145: the pin switcher's status dot (PinTargetSelect's StatusDot, the
+   only element carrying both data-color and data-pulse). Its classes read the
+   bright fills (`bg-warning text-warning`), which sit at ~2.2:1 on light
+   surfaces; re-pointing the tokens on the dot itself moves the dot and its
+   ring together. Amber takes the brighter --color-warning-dot so "low" stays
+   apart from red. */
+[data-color][data-pulse] {
+  --color-success: var(--color-success-text);
+  --color-warning: var(--color-warning-dot);
+  --color-error: var(--color-error-text);
+}
+
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+::view-transition-group(project-header),
+::view-transition-group(project-body) {
+  overflow: clip;
+}
+::view-transition-old(project-body) {
+  animation: vt-fade-out 120ms ease-out both;
+}
+::view-transition-new(project-body) {
+  animation: vt-rise-in 220ms cubic-bezier(0.2, 0, 0, 1) 90ms both;
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+/* The title's two renderings differ in size, weight and colour (18px bold
+   h1 vs 13px crumb), so the default cross-dissolve shows a bold ghost
+   sliding under the Back button and a double exposure where the two text
+   images overlap. Swap them in sequence instead: the old rendering drops
+   out as the group starts moving, the new one fades in as it arrives. The
+   group's size/position still animate, so the crumb reads as the title
+   having moved, and `mix-blend-mode: normal` keeps the brief overlap from
+   additively brightening the text. */
+::view-transition-old(project-title),
+::view-transition-new(project-title) {
+  mix-blend-mode: normal;
+}
+::view-transition-group(project-title) {
+  /* Slow start: the bold rendering has all but faded before the group has
+     moved more than a few pixels, so the title dissolves in place and the
+     crumb is what travels. */
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+::view-transition-old(project-title) {
+  animation: vt-fade-out 90ms ease-in both;
+}
+::view-transition-new(project-title) {
+  animation: vt-fade-in 170ms ease-out 70ms both;
+}
+/* The old header's badge, trigger strip and tabs clear out early instead
+   of ghosting beside the crumb for the whole fold. */
+::view-transition-old(project-header) {
+  animation: vt-fade-out 130ms ease-out both;
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+}
+/* Back lands after the title has cleared the spot it occupies. */
+::view-transition-new(settings-back):only-child {
+  animation: vt-back-in 180ms cubic-bezier(0.2, 0, 0, 1) 100ms both;
+}
+::view-transition-old(settings-back):only-child {
+  animation: vt-back-out 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes vt-back-in {
+  from { opacity: 0; transform: translateX(-8px); }
+}
+@keyframes vt-back-out {
+  to { opacity: 0; transform: translateX(-8px); }
+}
+
+/* Maximized document panel (2026-11-04): the whole window except the 20px
+ * edge strip, in a project and on the Workbench alike. Below the strip's rail
+ * (z-21) and flyout (z-20), so hovering the strip still floats the project
+ * list over it and the Workbench glyph stays one click away. Desktop only:
+ * the phone's sheet is already the whole screen. */
+@media (min-width: 768px) {
+  .panel-max-window {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 20px !important;
+    z-index: 19 !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    padding-top: var(--titlebar-h);
+  }
+  /* The project's main area carries a view-transition name, which makes it a
+   * stacking context painted under the project column (z-index 1). While a
+   * panel inside it is maximized, lift the whole area to the panel's layer:
+   * still under the strip's flyout (20) and rail (21). */
+  [data-testid="project-main"]:has(.panel-max-window) {
+    position: relative;
+    z-index: 19;
+  }
+}

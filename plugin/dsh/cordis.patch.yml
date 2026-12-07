@@ -1,0 +1,8 @@
+# Orbit's row, rendered by Orbit. The hook line is the same for every
+# agent Orbit plugs into: `orbit hook <agent>`.
+- insert:
+    - id: orbit
+      name: 'orbit-dsh'
+      config:
+        command: "\"$HOME/.local/bin/orbit\" hook dsh 2>/dev/null || true"
+        timeoutMs: 30000

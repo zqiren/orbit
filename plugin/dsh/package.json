@@ -1,0 +1,22 @@
+{
+  "name": "orbit-dsh",
+  "version": "0.0.1",
+  "description": "Carry a project's context between agents: its memory loads at every session start, rounds that change files are recorded, and \"continue\" picks up the latest session from any agent.",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

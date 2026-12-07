@@ -1,0 +1,40 @@
+[project]
+name = "orbital-plugin"
+version = "0.0.1"
+description = "Carry a project's context between Claude Code and Codex."
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["vendor/LICENSE", "vendor/NOTICE"]
+# What the lifted app code needs (pyyaml for Claude Code's notes
+# frontmatter, zstandard for Codex's compressed rollouts), and pywebview for
+# the window `orbital view` and `orbital setup` open, as the app uses.
+dependencies = [
+    "pywebview>=5",
+    "pyyaml>=6",
+    "zstandard>=0.22",
+]
+
+[project.scripts]
+orbit = "orbital_plugin.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# vendor/agent_os is the app's code, copied by tools/sync_from_app.py and
+# never edited here (docs/architecture.md §7).
+packages = ["src/orbital_plugin", "vendor/agent_os"]
+# The web build is git-ignored but ships inside the package.
+artifacts = ["src/orbital_plugin/static/**"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The marketplace both agents install the plugin from (tools/render_packages.py
+# writes it); `orbital install` finds it here (core/install.py).
+"plugin" = "orbital_plugin/marketplace"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

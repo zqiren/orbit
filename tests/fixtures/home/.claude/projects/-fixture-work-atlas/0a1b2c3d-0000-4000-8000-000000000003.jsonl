@@ -1,0 +1,1 @@
+{"type": "user", "sessionId": "0a1b2c3d-0000-4000-8000-000000000003", "cwd": "{HOME}/work/atlas", "timestamp": "2026-11-15T11:00:00Z", "entrypoint": "sdk-py", "gitBranch": "HEAD", "message": {"role": "user", "content": "Summarise the open pull requests for the team"}}

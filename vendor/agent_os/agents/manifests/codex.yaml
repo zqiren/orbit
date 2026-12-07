@@ -1,0 +1,161 @@
+# -----------------------------------------------------------------------
+# OpenAI Codex CLI — Research Notes
+# -----------------------------------------------------------------------
+# CLI command: codex
+# Verify installation: codex --version
+# Prompt input: Interactive by default; `codex exec "prompt"` for non-interactive
+#   Also supports: codex -q "prompt" (quiet/non-interactive shorthand)
+# Output format: Plain text (interactive), JSONL (with codex exec --output-format jsonl)
+# Approval prompts: Codex asks before file writes and shell commands;
+#   patterns depend on approval mode (suggest/auto-edit/full-auto)
+#   VERIFY: exact prompt wording not confirmed — using conservative patterns
+# Activity output: Shows file edits, shell commands; format varies by mode
+# Install: npm i -g @openai/codex  OR  brew install --cask codex
+# Dependencies: Node.js >= 18 (npm install), or standalone binary via brew
+# Auth: OPENAI_API_KEY env var, or `codex login` for ChatGPT Plus/Pro auth
+# GitHub: github.com/openai/codex — very popular, actively maintained (2026)
+# Notes: Evolved from Node.js to Rust; supports AGENTS.md and MCP
+# -----------------------------------------------------------------------
+
+manifest_version: "1"
+name: "Codex"
+slug: "codex"
+description: "OpenAI's lightweight coding agent that runs in your terminal"
+author: "openai"
+version: "1.0.0"
+
+runtime:
+  adapter: cli
+  command: "codex"
+  # App-server JSON-RPC transport (CodexTransport). NOT pty: the screen
+  # scrape had no genuine turn boundary. Pinned to codex-cli 0.125.0
+  # protocol — see docs/superpowers/plans/2026-06-06-codex-appserver-transport.md.
+  transport: codex-appserver
+  mode: interactive
+  args: []
+  prompt_flag: "-q"
+  approval_patterns:
+    - regex: "\\(y/n\\)"
+      type: confirm
+    - regex: "\\(Y/n\\)"
+      type: confirm
+    # VERIFY: exact Codex approval prompt patterns
+  activity_patterns:
+    - regex: "Reading (.+)"
+      label: "Read {1}"
+    - regex: "Writing (.+)"
+      label: "Write {1}"
+    - regex: "Running (.+)"
+      label: "Shell: {1}"
+    # VERIFY: exact Codex activity output patterns
+
+setup:
+  dependencies:
+    - name: "Node.js"
+      check_command: "node --version"
+      min_version: "18.0.0"
+      install:
+        windows: "winget install OpenJS.NodeJS"
+        macos: "brew install node"
+  install_command: "npm install -g @openai/codex"
+  check_command: "codex --version"
+  credentials:
+    # Primary path: native ChatGPT browser OAuth via `codex login`, mirroring
+    # claude_code's oauth_cli credential. The Login button resolves this
+    # credential's setup_command (`codex login`), which opens the browser flow.
+    #
+    # `codex login status` emits PLAIN TEXT ("Logged in using ChatGPT") and
+    # exits 0 when authenticated / non-zero when not; there is no --json flag
+    # (verified on codex-cli 0.125.0). With no check_field, SetupEngine decides
+    # by the exit code alone. It used to be wrapped as `... >/dev/null 2>&1 &&
+    # echo '{...}' || echo '{...}'` to fake JSON, which is POSIX shell: on
+    # Windows (cmd.exe) /dev/null does not exist and echo keeps the quotes, so
+    # a signed-in Codex always read as signed out there and its usage was
+    # never fetched. The leading `codex` token is what
+    # SetupEngine._substitute_binary swaps for the resolved binary path.
+    - key: "codex_auth"
+      label: "Codex (ChatGPT) Account"
+      type: oauth_cli
+      required: true
+      check_command: "codex login status"
+      setup_command: "codex login"
+      setup_label: "Log in to Codex"
+    # Alternative path: API key handed to the CLI via stdin
+    # (`codex login --with-api-key`, wired in the settings.py api-key route).
+    # Optional so that ChatGPT-OAuth users aren't reported as "not logged in"
+    # just because no API key is set.
+    - key: "OPENAI_API_KEY"
+      label: "OpenAI API Key"
+      type: secret
+      required: false
+      env_var: "OPENAI_API_KEY"
+  # The ChatGPT desktop app (bundle id com.openai.codex) ships a codex CLI
+  # that speaks the same `app-server` protocol. After the standalone CLI:
+  # the desktop copy runs ahead of the version the transport is pinned to
+  # (0.163-alpha vs 0.157.1 on 2026-10-26), so it is the fallback, not the
+  # default. OpenAI has moved this path before — found by bundle id, and
+  # re-resolved if it moves again.
+  desktop_apps:
+    - label: "ChatGPT"
+      order: after_cli
+      macos:
+        bundle_ids: ["com.openai.codex"]
+        app_names: ["ChatGPT.app", "Codex.app"]
+        executable: "Contents/Resources/codex-cli/bin/codex"
+  auto_detect:
+    windows:
+      - "%APPDATA%\\npm\\codex.cmd"
+      - "%PROGRAMFILES%\\nodejs\\codex.cmd"
+      # The Codex desktop app's CLI. <hash> changes with every app update.
+      - "%LOCALAPPDATA%\\OpenAI\\Codex\\bin\\*\\codex.exe"
+    macos:
+      - "/usr/local/bin/codex"
+      - "$HOME/.npm-global/bin/codex"
+      - "/opt/homebrew/bin/codex"
+      # Version managers (nvm, fnm, volta, pnpm, bun, node@XX kegs) install here
+      # and put their PATH line in ~/.zshrc. The daemon's PATH capture (spec 115
+      # D1) normally covers that; these globs are the second line of defence when
+      # it cannot run (hostile rc file). `*` picks the newest version.
+      - "$HOME/.nvm/versions/node/*/bin/codex"
+      - "$HOME/.volta/bin/codex"
+      - "$HOME/Library/pnpm/codex"
+      - "$HOME/.bun/bin/codex"
+      - "$HOME/.local/share/fnm/node-versions/*/installation/bin/codex"
+      - "$HOME/Library/Application Support/fnm/node-versions/*/installation/bin/codex"
+      - "/opt/homebrew/opt/node@*/bin/codex"
+      - "$HOME/.local/bin/codex"
+    linux:
+      - "/usr/local/bin/codex"
+      - "$HOME/.npm-global/bin/codex"
+      - "$HOME/.npm/bin/codex"
+      # Version managers (nvm, fnm, volta, pnpm, bun, node@XX kegs) install here
+      # and put their PATH line in ~/.zshrc. The daemon's PATH capture (spec 115
+      # D1) normally covers that; these globs are the second line of defence when
+      # it cannot run (hostile rc file). `*` picks the newest version.
+      - "$HOME/.nvm/versions/node/*/bin/codex"
+      - "$HOME/.volta/bin/codex"
+      - "$HOME/.local/share/pnpm/codex"
+      - "$HOME/.bun/bin/codex"
+      - "$HOME/.local/share/fnm/node-versions/*/installation/bin/codex"
+      - "$HOME/.local/bin/codex"
+
+capabilities:
+  skills:
+    - code_generation
+    - code_review
+    - debugging
+    - testing
+    - refactoring
+  input_types: [text, files]
+  output_types: [text, files]
+  file_extensions: [.py, .js, .ts, .jsx, .tsx, .rs, .go, .java, .rb, .c, .cpp, .h]
+  routing_hint: "Use for coding tasks: writing code, debugging, testing, refactoring"
+  needs_shell: true
+  needs_network: true
+
+permissions:
+  network_domains:
+    - "api.openai.com"
+  shell: true
+  workspace_access: read_write
+  autonomy_recommended: check_in

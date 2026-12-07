@@ -1,0 +1,2 @@
+{"type": "user", "sessionId": "0a1b2c3d-0000-4000-8000-000000000005", "cwd": "{HOME}/work/sketch", "timestamp": "2026-11-10T15:00:00Z", "entrypoint": "cli", "gitBranch": "HEAD", "message": {"role": "user", "content": "Sketch a logo idea as an SVG file"}}
+{"type": "assistant", "sessionId": "0a1b2c3d-0000-4000-8000-000000000005", "cwd": "{HOME}/work/sketch", "timestamp": "2026-11-10T15:01:00Z", "entrypoint": "cli", "message": {"role": "assistant", "model": "claude-fixture", "content": [{"type": "text", "text": "Here is a first idea."}]}}

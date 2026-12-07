@@ -1,0 +1,28 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The start box (shared/StartBox.tsx): under the clicked mark, in the
+   pop-over style of .agpop. "form.sbox" outranks the rows' own
+   ".go button" / ".start button" rules, which would size its buttons. */
+.of .sbat { position: relative; display: inline-flex; }
+.of form.sbox { position: absolute; top: 38px; left: 0; z-index: 9; display: flex; align-items: center; gap: 6px;
+  width: min(460px, calc(100vw - 24px)); padding: 5px 5px 5px 12px; border-radius: 12px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--border), 0 14px 36px -10px rgb(0 0 0 / .25); animation: of-fade-in .1s;
+  font-size: 13px; font-weight: 400; color: var(--ink); text-align: left; }
+.of form.sbox input { flex: 1; min-width: 0; height: 30px; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; }
+.of form.sbox input::placeholder { color: var(--muted); }
+.of form.sbox .lv { display: inline-flex; flex: none; padding: 2px; border-radius: 8px; background: var(--hover); }
+.of form.sbox .lv button { width: auto; height: 24px; padding: 0 8px; border-radius: 6px; background: transparent; color: var(--muted);
+  font-size: 12px; white-space: nowrap; transition: background .12s, color .12s; }
+.of form.sbox .lv button:hover { background: transparent; color: var(--ink); }
+.of form.sbox .lv button[aria-checked="true"] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
+.of form.sbox button:active { translate: none; }
+.of form.sbox .sgo { flex: none; display: inline-grid; place-items: center; width: 34px; height: 30px; border-radius: 9px; background: var(--hover);
+  transition: background .12s; }
+.of form.sbox .sgo:hover { background: var(--selected); }
+.of form.sbox .sgo[aria-busy="true"] { animation: sbox-busy 1s ease-in-out infinite; }
+@keyframes sbox-busy { 50% { opacity: .5; } }
+@media (max-width: 520px) {
+  .of form.sbox { flex-wrap: wrap; padding: 6px; }
+  .of form.sbox input { flex-basis: 100%; padding: 0 6px; }
+  .of form.sbox .lv { flex: 1; }
+  .of form.sbox .lv button { flex: 1; }
+}

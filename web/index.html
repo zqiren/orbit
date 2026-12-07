@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit</title>
+    <link rel="icon" href="/favicon.ico" />
+    <!-- The app's theme stamp (its web/index.html), before first paint:
+         localStorage['orbital.theme'] is 'system' | 'light' | 'dark'. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var mql = null;
+        try { mql = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+        function apply() {
+          var pref = 'system';
+          try { pref = localStorage.getItem('orbital.theme') || 'system'; } catch (e) {}
+          var dark = pref === 'dark' || (pref !== 'light' && !!(mql && mql.matches));
+          root.dataset.theme = dark ? 'dark' : 'light';
+        }
+        apply();
+        if (mql && mql.addEventListener) mql.addEventListener('change', apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

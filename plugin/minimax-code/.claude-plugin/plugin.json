@@ -1,0 +1,9 @@
+{
+  "name": "orbit",
+  "version": "0.0.1",
+  "description": "Carry a project's context between agents: its memory loads at every session start, rounds that change files are recorded, and \"continue\" picks up the latest session from any agent.",
+  "author": {
+    "name": "Orbital"
+  },
+  "license": "GPL-3.0-or-later"
+}

@@ -1,0 +1,174 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The session page, "Continue in" and the toast, ported from the prototype
+   (prototypes/dashboard/concepts/orbit-switch/index.html: .p-title, .p-meta,
+   .go, .talk, .msg, .steps, .xp, .xr, .agmore, .agpop, .toast). Scoped under
+   .of; the file page's lineage rows use .agmore, .agpop and .ses-toast too. */
+
+.of { --bubble: color-mix(in srgb, #539AF8 8%, #FFFFFF); }
+:root[data-theme="dark"] .of { --bubble: color-mix(in srgb, #539AF8 14%, #1F2227); }
+
+/* the bar that stays at the top while reading */
+.of .ses .sbar-mark { height: 0; }
+.of .ses .sbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; min-height: 52px; margin: 0 -14px; padding: 6px 14px;
+  background: var(--card); transition: box-shadow .16s; }
+.of .ses .sbar[data-stuck="true"] { box-shadow: 0 1px 0 var(--border); }
+.of .ses .sbar .sb-back { width: 0; margin-right: -10px; opacity: 0; overflow: hidden; transition: width .16s, opacity .16s, margin .16s; }
+.of .ses .sbar[data-stuck="true"] .sb-back { width: 30px; height: 30px; margin: 0 -2px 0 -8px; opacity: 1; }
+.of .ses .sbar h1 { flex: 0 1 auto; min-width: 60px; margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.of .ses .sb-r { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.of .ses .p-meta { position: relative; flex: none; display: flex; align-items: center; gap: 12px; margin-left: 4px; font-size: 12.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.of .ses .p-meta code { font: 11.5px var(--mono); max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.of .ses .p-meta .xt { display: inline-flex; align-items: center; gap: 5px; font-size: inherit; color: inherit; padding: 3px 6px; margin: -3px -6px; border-radius: 7px; }
+.of .ses .p-meta .xt:hover, .of .ses .p-meta .xt[aria-expanded="true"] { color: var(--ink); background: var(--hover); }
+.of .ses .p-meta .xt .ic { transition: rotate .14s; }
+.of .ses .p-meta .xt[aria-expanded="true"] .ic { rotate: 90deg; }
+@media (max-width: 1299px) { .of .ses .p-meta .br { display: none; } }
+
+/* what it made and what it added to memory: a list over the conversation */
+.of .ses .xp { position: absolute; top: calc(100% + 12px); left: -8px; z-index: 8; display: flex; flex-direction: column; width: min(480px, calc(100vw - 32px));
+  max-height: min(60vh, 520px); overflow: auto; padding: 6px; border-radius: 12px; background: var(--card); white-space: normal;
+  box-shadow: 0 0 0 1px var(--border), 0 14px 36px -10px rgb(0 0 0 / .25); animation: of-fade-in .1s; color: var(--ink); font-size: 13.5px; }
+.of .ses .xr { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; width: 100%; padding: 7px 10px; border-radius: 8px; text-align: left; font-size: 13.5px; }
+.of .ses .xr:hover { background: var(--hover); }
+.of .ses .xr.other { color: var(--muted); }
+.of .ses .xsep { height: 1px; margin: 4px 10px; background: var(--border); }
+.of .ses .xr > .ic, .of .ses .xr .mi { color: var(--muted); display: inline-grid; }
+.of .ses .xr .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.of .ses .xr .n small { margin-left: 10px; font: 11.5px var(--mono); color: var(--muted); }
+.of .ses .xr .n.two { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.45; overflow-wrap: anywhere; }
+.of .ses .xr .by { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Continue in */
+.of .ses .go { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.of .ses .go .lgl { margin-right: 2px; }
+.of .ses .go button { display: inline-grid; place-items: center; width: 34px; height: 30px; border-radius: 9px; background: var(--hover); transition: background .12s, translate .12s, opacity .12s; }
+.of .ses .go button:hover, .of .ses .go .agmore > button[aria-expanded="true"] { background: var(--selected); }
+.of .ses .go button:active { translate: 0 1px; }
+.of .ses .go button:disabled { opacity: .45; cursor: default; }
+.of .ses .go button[aria-busy="true"] { animation: ses-busy 1s ease-in-out infinite; }
+@keyframes ses-busy { 50% { opacity: .5; } }
+.of .agmore { position: relative; display: inline-flex; }
+.of .agmore > button { color: var(--muted); }
+.of .agmore > button[aria-expanded="true"] { color: var(--ink); }
+.of .agpop { position: absolute; top: 38px; left: 0; z-index: 7; display: flex; gap: 4px; padding: 5px; border-radius: 12px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--border), 0 14px 36px -10px rgb(0 0 0 / .25); animation: of-fade-in .1s; }
+/* the session's own Continue in sits at the page's right: the rest open toward the page */
+.of .ses .go .agpop { left: auto; right: 0; }
+
+/* your turns, to jump between */
+.of .ses .jump { position: relative; display: inline-flex; }
+.of .ses .jump > .ib[aria-expanded="true"] { background: var(--selected); color: var(--ink); }
+.of .ses .jpop { position: absolute; top: 40px; right: 0; z-index: 8; display: flex; flex-direction: column; width: min(380px, calc(100vw - 24px));
+  max-height: min(62vh, 540px); overflow: auto; padding: 6px; border-radius: 12px; background: var(--card);
+  box-shadow: 0 0 0 1px var(--border), 0 14px 36px -10px rgb(0 0 0 / .25); animation: of-fade-in .1s; }
+.of .ses .jr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; width: 100%; padding: 7px 10px; border-radius: 8px;
+  text-align: left; font-size: 13px; color: var(--ink); }
+.of .ses .jr:hover { background: var(--hover); }
+.of .ses .jr[data-current="true"] { background: var(--selected); }
+.of .ses .jr .jt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.of .ses .jr .jw { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.of .ses .jl { display: grid; place-items: center; padding: 8px; color: var(--muted); }
+.of .ses .jl svg { animation: of-spin 1s linear infinite; }
+
+/* the conversation: one reading column in the middle of the page */
+.of .ses .talk { display: flex; flex-direction: column; gap: 18px; max-width: 740px; min-width: 0; margin: 0 auto; padding: 22px 0 0; overflow-anchor: none; }
+.of .ses .edge { display: flex; min-height: 1px; }
+.of .ses .msg { max-width: 100%; min-width: 0; line-height: 1.65; overflow-wrap: anywhere; font-size: 14.5px; }
+.of .ses .own { align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; max-width: 86%; min-width: 0; }
+.of .ses .msg.user { max-width: 100%; white-space: pre-wrap; background: var(--bubble); padding: 10px 14px; border-radius: 16px 16px 4px 16px; }
+.of .ses .msg.user.clamp { max-height: calc(1.65em * 12 + 20px); overflow: hidden; }
+.of .ses .msg.user.fold { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+.of .ses .own .acts { display: flex; justify-content: flex-end; margin-top: 4px; }
+.of .ses .own .more { padding: 3px 8px; margin-right: -4px; border-radius: 7px; font-size: 12px; color: var(--muted); }
+.of .ses .own .more:hover { background: var(--hover); color: var(--ink); }
+.of .ses .ag { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.of .ses .steps { font-size: 12px; color: var(--muted); }
+.of .ses .msg.stop { font-size: 12.5px; color: var(--muted); }
+.of .ses .earlier { align-self: flex-start; margin: -6px 0 0 -10px; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; color: var(--muted); }
+.of .ses .earlier:hover { background: var(--hover); color: var(--ink); }
+.of .ses .earlier[aria-busy="true"] { animation: ses-busy 1s ease-in-out infinite; }
+.of .ses .msg .plain { white-space: pre-wrap; }
+/* what another session or a background task sent: one quiet line, its words when opened */
+.of .ses .note { align-self: stretch; min-width: 0; }
+.of .ses .note .nh { display: flex; align-items: center; gap: 8px; max-width: 100%; margin-left: -10px; padding: 5px 10px; border-radius: 8px;
+  text-align: left; font-size: 13px; color: var(--muted); }
+.of .ses .note .nh:hover { background: var(--hover); color: var(--ink-2); }
+.of .ses .note .nh > .ic:first-child { flex: none; }
+.of .ses .note .nf { flex: none; font: 12px var(--mono); color: var(--ink-2); }
+.of .ses .note .ns { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.of .ses .note .cv { flex: none; transition: rotate .14s; }
+.of .ses .note .nh[aria-expanded="true"] .cv { rotate: 90deg; }
+.of .ses .note .nb { margin: 6px 0 2px; padding: 0 0 0 16px; border-left: 2px solid var(--border); font-size: 14px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+.of .ses .note .nb .markdown-content { color: var(--ink-2); }
+/* what the Orbital app put in a message: one quiet line, its original text when opened (appTexts.ts) */
+.of .ses .appl { display: flex; align-items: center; gap: 7px; max-width: 100%; min-width: 0; padding: 4px 9px; border-radius: 8px;
+  text-align: left; font-size: 12.5px; color: var(--muted); }
+.of .ses .appl:hover, .of .ses .appl[aria-expanded="true"] { background: var(--hover); color: var(--ink-2); }
+.of .ses .appl > .ic:first-child { flex: none; opacity: .85; }
+.of .ses .appl .ns { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.of .ses .appl .cv { flex: none; transition: rotate .14s; }
+.of .ses .appl[aria-expanded="true"] .cv { rotate: 90deg; }
+.of .ses .appl.at-own { margin: 0 -4px 4px 0; }
+.of .ses .appl.at-agent { margin-left: -10px; padding: 5px 10px; font-size: 13px; }
+.of .ses .ab { box-sizing: border-box; max-height: 420px; overflow: auto; margin: 2px 0 8px; padding: 10px 14px; border-radius: 12px; background: var(--hover);
+  white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.of .ses .ab.at-own { width: 640px; max-width: 100%; }
+.of .ses .ab.at-agent { margin-top: 6px; }
+.of .ses .own.wa { min-width: min(640px, 100%); }
+.of .ses .own.wa:not(:has(> .ab)) { min-width: 0; }
+.of .ses .appwrap { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.of .ses .note.app.marked, .of .ses .own.wa.marked { outline: none; }
+/* the turn a search hit opened at */
+.of .ses .marked { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 7px; border-radius: 10px; }
+.of .ses .msg.user.marked { outline-offset: 3px; border-radius: 16px 16px 4px 16px; }
+::highlight(orbital-hit) { background-color: rgb(83 154 248 / .32); }
+/* the app's Markdown, at the conversation's reading size; nothing wider than the column */
+.of .ses .msg .markdown-content, .of .ses .nb .markdown-content { font-size: inherit; line-height: inherit; color: var(--ink); }
+.of .ses .markdown-content p { margin: 0 0 .8em; }
+.of .ses .markdown-content p:last-child { margin-bottom: 0; }
+.of .ses .markdown-content > :first-child { margin-top: 0; }
+.of .ses .markdown-content h1, .of .ses .markdown-content h2 { font-size: 16px; font-weight: 600; margin: 1.2em 0 .45em; letter-spacing: -0.01em; }
+.of .ses .markdown-content h3, .of .ses .markdown-content h4 { font-size: 14.5px; font-weight: 600; margin: 1.1em 0 .4em; }
+.of .ses .markdown-content pre { max-width: 100%; max-height: 520px; overflow: auto; white-space: pre; overflow-wrap: normal; font-size: 12.5px; line-height: 1.55;
+  background: var(--hover); border: 0; border-radius: 10px; margin: 0 0 .8em; }
+.of .ses .markdown-content pre code { font-size: inherit; }
+.of .ses .markdown-content code { overflow-wrap: anywhere; }
+.of .ses .markdown-content table { display: block; max-width: 100%; overflow-x: auto; width: max-content; }
+.of .ses .markdown-content img { max-width: 100%; height: auto; }
+.of .ses .markdown-content a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.of .ses .markdown-content blockquote { margin: 0 0 .8em; padding-left: 12px; border-left: 2px solid var(--border); color: var(--ink-2); }
+
+/* the toast (the prototype's .toast) */
+.of .ses-toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 12px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; z-index: 20;
+  background: var(--ink); color: var(--card); font-size: 12.5px; max-width: calc(100% - 32px); overflow-wrap: anywhere;
+  opacity: 0; pointer-events: none; transition: opacity .16s, translate .16s; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .35); }
+.of .ses-toast[data-show="true"] { opacity: 1; translate: -50% 0; }
+.of .ses-toast .tb { display: inline-flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.of .ses-toast code { font: 11.5px var(--mono); opacity: .72; min-width: 0; }
+.of .ses-toast .mark { background: #fff; }
+.of .ses-toast[data-undo="true"] { pointer-events: auto; }
+.of .ses-toast button { flex: none; margin: -4px -6px -4px 4px; padding: 4px 8px; border-radius: 7px; font-weight: 500; color: inherit; background: color-mix(in srgb, var(--card) 16%, transparent); }
+.of .ses-toast button:hover { background: color-mix(in srgb, var(--card) 26%, transparent); }
+
+@media (max-width: 860px) {
+  .of .ses .sbar { flex-wrap: wrap; row-gap: 2px; margin: 0 -20px; padding: 6px 20px; }
+  .of .ses .p-meta { order: 10; flex: 1 0 100%; position: static; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 2px 28px; white-space: normal; }
+  .of .ses .sbar h1 { flex: 1 1 0; }
+  .of .ses .sb-r { gap: 4px; }
+  .of .ses .go .lgl { display: none; }
+  .of .ses .xp { left: 12px; right: 12px; width: auto; top: calc(100% + 6px); }
+  .of .ses .own { max-width: 92%; }
+  .of .ses .jump { position: static; }
+  .of .ses .jpop { top: calc(100% + 6px); left: 12px; right: 12px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .of .ses-toast { transition: none; }
+  .of .ses .go button[aria-busy="true"], .of .ses .earlier[aria-busy="true"], .of .ses .jl svg { animation: none; }
+  .of .ses .sbar, .of .ses .sbar .sb-back { transition: none; }
+}
+
+/* the end of the conversation sits near the window's bottom, not a screen above it */
+.of .pp:has(> .mid.ses) { padding-bottom: 0; }
+.of .mid.ses { min-height: 0; padding-bottom: 36px; }

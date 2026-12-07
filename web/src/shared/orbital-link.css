@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The one link to the Orbital app (OrbitalLink.tsx): quiet, the top bar's own muted ink and hover, the mark as the
+   bar's own (on its white plate) at 16 px. */
+.of .top .orl { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 8px; margin-right: 4px;
+  border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.of .top .orl:hover { background: var(--hover); color: var(--ink); }
+.of .top .orl:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 1px; }
+.of .top .orl img { width: 16px; height: 16px; border-radius: 4px; background: #fff; }
+.of .top .orl:not(:has(span)) { width: 32px; padding: 0; justify-content: center; margin-right: 0; }

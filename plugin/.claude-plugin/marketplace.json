@@ -1,0 +1,14 @@
+{
+  "name": "orbit-local",
+  "owner": {
+    "name": "Orbital"
+  },
+  "description": "Orbit, installed from this folder.",
+  "plugins": [
+    {
+      "name": "orbit",
+      "source": "./claude-code",
+      "description": "Carry a project's context between agents: its memory loads at every session start, rounds that change files are recorded, and \"continue\" picks up the latest session from any agent."
+    }
+  ]
+}

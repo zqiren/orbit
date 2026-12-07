@@ -95,3 +95,63 @@ rm -rf ~/.local/bin/orbit ~/.local/share/orbit ~/.orbital-plugin ~/Library/Launc
 4. The `orbital/` folder in a project is that project's memory: keep it or delete it yourself.
 
 Orbit is from [Orbital](https://orbital.top). License: GPL-3.0-or-later.
+
+---
+
+## 源代码
+
+这个仓库里是 Orbit 的源代码和测试。
+
+- `src/orbital_plugin/`：Orbit 本身（命令行、钩子、仪表盘的服务端）。
+- `plugin/`：Claude Code、Codex 等智能体安装用的插件包，由 `tools/render_packages.py` 生成。
+- `web/`：仪表盘和启动器的网页前端。
+- `vendor/`：从 [Orbital 应用](https://github.com/zqiren/Orbital)原样复制过来的代码，由 `tools/sync_from_app.py` 写入，不在这里修改。
+- `tests/`：Python 测试，`tests/fixtures/` 里是编造的会话数据。
+- `tools/`：生成、同步、打包用的脚本。
+
+运行测试（需要 [uv](https://docs.astral.sh/uv/)、Node.js 22.18 或更高版本和 pnpm）：
+
+```
+uv sync
+uv run pytest
+cd web && node --test tests/*.test.ts
+```
+
+构建发布包（只支持 Apple 芯片的 Mac）：先 `cd web && pnpm install && pnpm build`，再运行
+
+```
+uv run python tools/build_release.py --base-url <发布地址> --python <python-build-standalone 3.12 压缩包> --wheels <依赖 wheel 文件夹>
+```
+
+`uv run python tools/build_release.py --help` 列出全部选项。
+
+许可证：GPL-3.0-or-later，见 `LICENSE`。
+
+## Source
+
+This repository holds Orbit's source code and tests.
+
+- `src/orbital_plugin/`: Orbit itself (the command, the hooks, the dashboard's server).
+- `plugin/`: the plugin packages Claude Code, Codex and the other agents install, written by `tools/render_packages.py`.
+- `web/`: the dashboard's and the launcher's web front end.
+- `vendor/`: code copied unchanged from the [Orbital app](https://github.com/zqiren/Orbital) by `tools/sync_from_app.py`; never edited here.
+- `tests/`: the Python tests; `tests/fixtures/` holds invented sessions.
+- `tools/`: scripts that generate, sync and build.
+
+Run the tests (needs [uv](https://docs.astral.sh/uv/), Node.js 22.18 or later and pnpm):
+
+```
+uv sync
+uv run pytest
+cd web && node --test tests/*.test.ts
+```
+
+Build the release (Apple-silicon Macs only): first `cd web && pnpm install && pnpm build`, then run
+
+```
+uv run python tools/build_release.py --base-url <release address> --python <python-build-standalone 3.12 tarball> --wheels <folder of dependency wheels>
+```
+
+`uv run python tools/build_release.py --help` lists every option.
+
+License: GPL-3.0-or-later, see `LICENSE`.

@@ -1,0 +1,8 @@
+{"type": "session_meta", "timestamp": "2026-11-15T08:00:00Z", "payload": {"id": "019a0000-0000-7000-8000-00000000b003", "cwd": "{HOME}/work/鲸鱼笔记", "originator": "codex_cli_rs", "cli_version": "0.0.0-fixture", "timestamp": "2026-11-15T08:00:00Z"}}
+{"type": "response_item", "timestamp": "2026-11-15T08:00:01Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "<environment_context>\n  <cwd>fixture</cwd>\n</environment_context>"}, {"type": "input_text", "text": "先看一下现在的布局"}]}}
+{"type": "response_item", "timestamp": "2026-11-15T08:00:05Z", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "现在是顶部三个标签页。"}]}}
+{"type": "response_item", "timestamp": "2026-11-15T08:00:06Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "侧边栏放左边"}]}}
+{"type": "response_item", "timestamp": "2026-11-15T08:00:09Z", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "明白。"}]}}
+{"type": "response_item", "timestamp": "2026-11-15T08:00:10Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "把标签页改成侧边栏，保留搜索框和最近打开的笔记列表，顺便把字体调大一点"}]}}
+{"type": "response_item", "timestamp": "2026-11-15T08:00:20Z", "payload": {"type": "function_call", "name": "shell", "arguments": "{\"command\":[\"ls\"]}", "call_id": "call_fixture"}}
+{"type": "event_msg", "timestamp": "2026-11-15T08:00:30Z", "payload": {"type": "turn_aborted", "reason": "interrupted"}}

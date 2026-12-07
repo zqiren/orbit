@@ -1,0 +1,5 @@
+{"type": "session_meta", "timestamp": "2026-11-13T10:00:00Z", "payload": {"id": "019a0000-0000-7000-8000-00000000a001", "cwd": "{HOME}/work/atlas", "originator": "codex_cli_rs", "cli_version": "0.0.0-fixture", "timestamp": "2026-11-13T10:00:00Z"}}
+{"type": "response_item", "timestamp": "2026-11-13T10:00:01Z", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "<environment_context>\n  <cwd>fixture</cwd>\n</environment_context>"}, {"type": "input_text", "text": "Review the importer tests and list the gaps"}]}}
+{"type": "response_item", "timestamp": "2026-11-13T10:00:05Z", "payload": {"type": "function_call", "name": "shell", "arguments": "{\"command\":[\"ls\"]}", "call_id": "call_fixture"}}
+{"type": "response_item", "timestamp": "2026-11-13T10:02:00Z", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Three gaps: empty files, a missing header, and very long rows."}]}}
+{"type": "event_msg", "timestamp": "2026-11-13T10:02:01Z", "payload": {"type": "task_complete"}}

@@ -1,0 +1,694 @@
+{
+  "app_repo": "https://github.com/zqiren/Orbital",
+  "commit": "cab6dc5d173a4b1e565231aae753472b9d1755af",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052",
+      "bytes": 35150
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "958f7566bd1801fa2ba927367736d4ce22cac6e370df53c73bead7760eab9d35",
+      "bytes": 774
+    },
+    {
+      "path": "agent_os/__init__.py",
+      "sha256": "7cbcec2ccd0ae0bde183f0bd9f5661a6e281f17008c2542210ee72ae0c509c17",
+      "bytes": 135
+    },
+    {
+      "path": "agent_os/onboarding/__init__.py",
+      "sha256": "baf9180ec84c082faf46fd9a4b413f2683633754a345b3e44cc301b961a349b9",
+      "bytes": 522
+    },
+    {
+      "path": "agent_os/onboarding/history.py",
+      "sha256": "7e23f9af6c868bfc9a7c3a4e553deca1aa2f9001b4e12235abb23c5641284a10",
+      "bytes": 28747
+    },
+    {
+      "path": "agent_os/onboarding/history_paths.py",
+      "sha256": "785527118c8853a69067b06dc774e63f8b335524104ce235e714e4733fbadf78",
+      "bytes": 6603
+    },
+    {
+      "path": "agent_os/onboarding/history_types.py",
+      "sha256": "18de694b59d26848e99ff28cc744b41ace305b39190d3190ac0419ed0206ba09",
+      "bytes": 7981
+    },
+    {
+      "path": "agent_os/onboarding/import_scanner.py",
+      "sha256": "f5a6439f6f7cd4b4f2bcebe36bbc6fc36d0ed2aeba257b7d73fc30cc33a11bdc",
+      "bytes": 42181
+    },
+    {
+      "path": "agent_os/onboarding/text_clean.py",
+      "sha256": "f11e69c1394cb0f7af65931ba0e08d8c842672a6338cc11d811f040cce58dc72",
+      "bytes": 3179
+    },
+    {
+      "path": "agent_os/onboarding/sources/__init__.py",
+      "sha256": "77f0ca26b52afd64ff75b0747312f070e03fd6ea7803a194b173d8f53fa86344",
+      "bytes": 1683
+    },
+    {
+      "path": "agent_os/onboarding/sources/_common.py",
+      "sha256": "ca377dfd1e308eea72fc5629138d01b69d19accb630c18b5dad04330a5819f21",
+      "bytes": 7350
+    },
+    {
+      "path": "agent_os/onboarding/sources/claude_code.py",
+      "sha256": "d64e3b19e726ff14b2343ea944731f16eebf1a7d61fac09ecc0aaf912758f96a",
+      "bytes": 12627
+    },
+    {
+      "path": "agent_os/onboarding/sources/codex.py",
+      "sha256": "0ae5f71c4df1d0ba084dae736991df96651f03a5f46ba2ba17f867a7330f1d39",
+      "bytes": 8543
+    },
+    {
+      "path": "agent_os/daemon_v2/__init__.py",
+      "sha256": "7cbcec2ccd0ae0bde183f0bd9f5661a6e281f17008c2542210ee72ae0c509c17",
+      "bytes": 135
+    },
+    {
+      "path": "agent_os/daemon_v2/agent_md_seeder.py",
+      "sha256": "430bc5e1d06096e3f328b5945d1f3f61822b611c6fd30dc99134f20fcb0b9e28",
+      "bytes": 23764
+    },
+    {
+      "path": "agent_os/daemon_v2/recap.py",
+      "sha256": "4fc5a8404636e0cbbb6ae5659d7e923fc63f45536d41b18210d870c79cfb2a30",
+      "bytes": 17979
+    },
+    {
+      "path": "agent_os/utils/__init__.py",
+      "sha256": "7cbcec2ccd0ae0bde183f0bd9f5661a6e281f17008c2542210ee72ae0c509c17",
+      "bytes": 135
+    },
+    {
+      "path": "agent_os/utils/subprocess_flags.py",
+      "sha256": "a7fafbaf2b55f152b09b0b41d36332212d4e40f82a0725bc102ac77000dcef3d",
+      "bytes": 2426
+    },
+    {
+      "path": "agent_os/utils/text_io.py",
+      "sha256": "9fd954b5c7b2ee2176f92b57fb20ee3c57385c663d078fc453f3a977792821b7",
+      "bytes": 5355
+    },
+    {
+      "path": "agent_os/agent/project_paths.py",
+      "sha256": "8687f607acfa5a64486383c1fe88beaae57b892c77b2875f7341da0800d2e6e7",
+      "bytes": 10442
+    },
+    {
+      "path": "agent_os/agent/memory_entries.py",
+      "sha256": "aa88e057b01b3384d08c0dced9d14a7135634a6c1f0cb28c1906d844335e9cc5",
+      "bytes": 78668
+    },
+    {
+      "path": "agent_os/agent/state_blocks.py",
+      "sha256": "f560a22012373711c29f65be82e907160cbb36a57d5df7413fcf04615185e1ff",
+      "bytes": 8380
+    },
+    {
+      "path": "agent_os/agent/user_flags.py",
+      "sha256": "5b38dd8b41b4acdd1ab21a0a29c1282f29adf14412debedd60f9ef975ff1a48b",
+      "bytes": 13869
+    },
+    {
+      "path": "agent_os/agent/asks.py",
+      "sha256": "f0e1a14519429d6651b57276eb26c4b4fce502fc84b9e1d4b1645c075543e1eb",
+      "bytes": 49290
+    },
+    {
+      "path": "agent_os/agent/flag_chokepoint.py",
+      "sha256": "9cdbfccb31d1822ba4c99adba52273f478c30c4778c4d98efffe9b6212c9d9db",
+      "bytes": 5117
+    },
+    {
+      "path": "agent_os/onboarding/session_import.py",
+      "sha256": "5d86fa4f4b2a68468efd8f7de304bdcaec98b5da0fd9841673cba62e1051cf30",
+      "bytes": 49711
+    },
+    {
+      "path": "agent_os/onboarding/left_off.py",
+      "sha256": "a5c6018aa1e8bff4382e867639fe03ae199e646c0e11f972d191c0f0b6fc6dcf",
+      "bytes": 15860
+    },
+    {
+      "path": "agent_os/onboarding/sources/_native.py",
+      "sha256": "de4cc919e47f398964100de65c1543e45dc612d0398a2d3694b6b70435c5ca0c",
+      "bytes": 11493
+    },
+    {
+      "path": "agent_os/onboarding/sources/pi.py",
+      "sha256": "c3e1a5c8f6f2afd1899be9b50d3f5c7bc895a4eaf2aa7d24a823a7609b5066bf",
+      "bytes": 6344
+    },
+    {
+      "path": "agent_os/onboarding/sources/kimi_code.py",
+      "sha256": "5ed7ff94c3355e43e6a4840867f5bd8d1eb177aa0389d7935dde8476d7f3e76a",
+      "bytes": 5986
+    },
+    {
+      "path": "agent_os/onboarding/sources/minimax_code.py",
+      "sha256": "f3e4dcf150e12f5a9094845ec2054e382c39ac06c7487c188d273ea46e97c318",
+      "bytes": 10686
+    },
+    {
+      "path": "agent_os/agent/session.py",
+      "sha256": "db267556be674762a72da7304fca9d3b7312ae824f510ef1fe718d1e3a876a62",
+      "bytes": 78758
+    },
+    {
+      "path": "agent_os/agent/blob_store.py",
+      "sha256": "f26e9ddc993933af31e6225b5757622ac7f7a7c4678c09c25738ac7452f4924e",
+      "bytes": 10587
+    },
+    {
+      "path": "agent_os/agent/token_utils.py",
+      "sha256": "58122663ab58cecf58122933366e460670e3100aa6af9d417835ab9131e0cd9f",
+      "bytes": 1226
+    },
+    {
+      "path": "agent_os/daemon_v2/session_index.py",
+      "sha256": "cbe638afd38b0432aff9db4ae1feb48054009571a4268e8e06c456c57403a418",
+      "bytes": 22164
+    },
+    {
+      "path": "agent_os/utils/file_lock.py",
+      "sha256": "ca719305020901367df3a512f4c57cc6583045cbae863ebd3d119d7307cb4d73",
+      "bytes": 17164
+    },
+    {
+      "path": "agent_os/agent/sub_agent_prompt.py",
+      "sha256": "2dca447effe4d4d0ce4d0d7cb1634acb5e9e4bb7c3abbac9c020faffaca84bfb",
+      "bytes": 14632
+    },
+    {
+      "path": "agent_os/agent/skill_catalog.py",
+      "sha256": "5054f08cba9150ed8b1a6aa78387673de107683f115dcb6f3b44db0aa0032f0f",
+      "bytes": 4828
+    },
+    {
+      "path": "agent_os/agent/skills.py",
+      "sha256": "0d5e9a03be5b54763a6a4dc7dd3f925c330c92f48b0ae2075ce9ea5346686b97",
+      "bytes": 4247
+    },
+    {
+      "path": "agent_os/agent/prompt_builder.py",
+      "sha256": "c4c00cdac524c41de702e8e323f5af7c50c36ed0d55f9088f51d31b594e1432f",
+      "bytes": 47892
+    },
+    {
+      "path": "agent_os/agent/tools/__init__.py",
+      "sha256": "7cbcec2ccd0ae0bde183f0bd9f5661a6e281f17008c2542210ee72ae0c509c17",
+      "bytes": 135
+    },
+    {
+      "path": "agent_os/agent/tools/base.py",
+      "sha256": "93783ce8dd6ccb797e5228fcd86a7363318a461733db740db6c59feab5ca9696",
+      "bytes": 1205
+    },
+    {
+      "path": "agent_os/agent/tools/remember_user.py",
+      "sha256": "e35e5f5c4abd72a6b036af87f265012502cab67a5094cf47141bb2aa8be3de6e",
+      "bytes": 6879
+    },
+    {
+      "path": "agent_os/agents/__init__.py",
+      "sha256": "6d9c19aff6fd2b8f092a38485012cdf41a749bf1ede91cb06c47f330a7608823",
+      "bytes": 200
+    },
+    {
+      "path": "agent_os/agents/manifest.py",
+      "sha256": "922eb124b4452bc855e1a34ac688d1e32039e0bea5f9c2161d0f3e25f03e0cc7",
+      "bytes": 16393
+    },
+    {
+      "path": "agent_os/agents/registry.py",
+      "sha256": "46b954289e8dd3a82a23b503100f5014e80ec90182f7ca6eeadb41f7918fd691",
+      "bytes": 2155
+    },
+    {
+      "path": "agent_os/agents/desktop_apps.py",
+      "sha256": "2f3dbb059f0167c11787f245bc914755525e72447431d9f371ba9f10c077bc98",
+      "bytes": 14579
+    },
+    {
+      "path": "agent_os/agents/manifests/aider.yaml",
+      "sha256": "0372571a393a12a74b0e2cfa603611a8cef158a76c9181850fd0b72c158acb77",
+      "bytes": 3689
+    },
+    {
+      "path": "agent_os/agents/manifests/built_in.yaml",
+      "sha256": "c38a5e198cba5c1eef1b684a14881737d33b86883064f044e76d503df3273c37",
+      "bytes": 522
+    },
+    {
+      "path": "agent_os/agents/manifests/claude_code.yaml",
+      "sha256": "c278743ec9153869e940fe9aee585f98dcae18ea7aea70f959225106aece9cea",
+      "bytes": 5637
+    },
+    {
+      "path": "agent_os/agents/manifests/cline.yaml",
+      "sha256": "05bdb79101a1f45107b159c28e1017bf621b6789dc9d3a6c05112ac1afbcbd9a",
+      "bytes": 5130
+    },
+    {
+      "path": "agent_os/agents/manifests/codebuddy.yaml",
+      "sha256": "95d50b6d7ab1ed2ef6d8a8a10c5ba4fe759bccaa3fd596a29547a6bacf5af7c0",
+      "bytes": 5534
+    },
+    {
+      "path": "agent_os/agents/manifests/codex.yaml",
+      "sha256": "0bbf0c104ce95de3b3595e7ecaaa41bb4b6e710cc6df632032d2b4a3477fbb5d",
+      "bytes": 6824
+    },
+    {
+      "path": "agent_os/agents/manifests/continue-cli.yaml",
+      "sha256": "dfad64e2348946eb56ceef065d91826ea5bf4e16ef7a9096fc2ae738660731ff",
+      "bytes": 5012
+    },
+    {
+      "path": "agent_os/agents/manifests/copilot-cli.yaml",
+      "sha256": "d7d5f684c54104de7412c511aec0d5a6b7f53ce2626de11c8500bc8e731b8018",
+      "bytes": 4975
+    },
+    {
+      "path": "agent_os/agents/manifests/cursor.yaml",
+      "sha256": "02652fa8ce0aed0d1a3337518d65134435319b56b27900fac0a4b1d64b06e50f",
+      "bytes": 2524
+    },
+    {
+      "path": "agent_os/agents/manifests/dsh.yaml",
+      "sha256": "5fa1b8514f346648ff307ea7b59d091a6b023c4f1b9f67ac2f458bdca85a23c7",
+      "bytes": 5901
+    },
+    {
+      "path": "agent_os/agents/manifests/gemini-cli.yaml",
+      "sha256": "ad5e62bd1cf1319795553726e9af55ed9df6c374746dc26c6e55997288ad3de2",
+      "bytes": 4850
+    },
+    {
+      "path": "agent_os/agents/manifests/goose.yaml",
+      "sha256": "ca47fc3235dbeb7804953c923004489ad443fb0b8061168a734fdb684f3ea5e1",
+      "bytes": 3805
+    },
+    {
+      "path": "agent_os/agents/manifests/kimi-code.yaml",
+      "sha256": "de7525bf098bbc3eeb79af07d50c6c660ce63353561528ca11df52d3441b8a33",
+      "bytes": 5614
+    },
+    {
+      "path": "agent_os/agents/manifests/minimax-code.yaml",
+      "sha256": "4797c3b49ee94fde433085a44bab5789d224e44860f22a49e9fd4c95f765a461",
+      "bytes": 6393
+    },
+    {
+      "path": "agent_os/agents/manifests/pi.yaml",
+      "sha256": "291f3891732bf36b4357affc218414b02c2a2c8ca1e08927f955ac897c3026c0",
+      "bytes": 8951
+    },
+    {
+      "path": "web/src/components/ImportProjectsStep.tsx",
+      "sha256": "3e456973ea7ae17ad88f9ff00727b261f91e67814abc1f526fabe85783404eb6",
+      "bytes": 19453
+    },
+    {
+      "path": "web/src/components/FolderBrowserPanel.tsx",
+      "sha256": "5f1936ae824c1bab27b69e8080678c284f702b34fef2098be61302c37e87fd35",
+      "bytes": 16483
+    },
+    {
+      "path": "web/src/hooks/useOnboardingScan.ts",
+      "sha256": "4707185c17945bca2cb16117d079d99368f39f441031848892f6c07aa9c5f228",
+      "bytes": 4129
+    },
+    {
+      "path": "web/src/utils/onboarding.ts",
+      "sha256": "e45e4d1e358e1aaa69e04c51828a2602a80653f91219a9bcdcc0ee3a9147514c",
+      "bytes": 18098
+    },
+    {
+      "path": "web/src/utils/telemetry.ts",
+      "sha256": "36700377653281a1699f99af6bc952d265b06d0c3792cb290f7d59b26dbafa07",
+      "bytes": 955
+    },
+    {
+      "path": "web/src/utils/relativeTime.ts",
+      "sha256": "0b8afc72223c862790080e7a4c39f60ce2d09392de2cd2fc532530f5bd5dd083",
+      "bytes": 1060
+    },
+    {
+      "path": "web/src/config.ts",
+      "sha256": "9766d9aeb2d9ed5aa354974cd4f3fbf4831ff0eff2008e9b6e92cbcbedb0ab84",
+      "bytes": 6279
+    },
+    {
+      "path": "web/src/i18n/LocaleContext.tsx",
+      "sha256": "e8abfbb2e1588b13945f1eaf990b9ab34bf9a3140c59d8986337366b95e2730d",
+      "bytes": 2776
+    },
+    {
+      "path": "web/src/i18n/locales.ts",
+      "sha256": "ea69d1fcbc7e1179b55c544f588cd76e944478543bac7d217bfd0fd4c52237d4",
+      "bytes": 778
+    },
+    {
+      "path": "web/src/i18n/reportLanguage.ts",
+      "sha256": "78062e886ab6bfb1ec10df156995597eeba3d3f30120fc29447f7e888fd6d158",
+      "bytes": 981
+    },
+    {
+      "path": "web/src/i18n/strings.ts",
+      "sha256": "4575764cde4ad75b5cdf244e11708826a1271ec8157b5e402c25188963024dc1",
+      "bytes": 163566
+    },
+    {
+      "path": "web/src/i18n/useT.ts",
+      "sha256": "83f1b63d48765753d9ae599974f73f952445164ba6d52bd365f7ada21f36fee1",
+      "bytes": 1313
+    },
+    {
+      "path": "web/src/components/MessageAvatar.tsx",
+      "sha256": "452f812ba99951fa5e4357bbcf292a0b5a922cfee5d7574ca33acc71a673d4c4",
+      "bytes": 3232
+    },
+    {
+      "path": "web/src/utils/agentIcons.ts",
+      "sha256": "0252fc46b77c4a6d26ed2a46fd95f1717aa0070254d9a2686a4a371b4e3a8025",
+      "bytes": 3366
+    },
+    {
+      "path": "web/src/index.css",
+      "sha256": "6a17f919cda585faaeac434f4c6f8e5ce7782068400e53f59d05214d06fe4fed",
+      "bytes": 38942
+    },
+    {
+      "path": "web/public/agents/README.md",
+      "sha256": "d851bd5eddac5fd1e40831303564e4a4c9245d34a060b2d37b59bd0e90106f36",
+      "bytes": 4574
+    },
+    {
+      "path": "web/public/agents/claude-code.svg",
+      "sha256": "b5c82dd53fb9a25d7b2164a3750d89287a87cc46e4057fb2e516c7c50c65e1ec",
+      "bytes": 1695
+    },
+    {
+      "path": "web/public/agents/codex.svg",
+      "sha256": "2034fa9e4579d1972547c814bc19e3287b2a0ea6f08cc5e16ec4960c0699d82e",
+      "bytes": 1681
+    },
+    {
+      "path": "web/public/fonts/geist-400.woff2",
+      "sha256": "ead637fd0b6b887d829b3ce3f25fdc242b1de0cfb69c0d97987933675d1315ba",
+      "bytes": 12956
+    },
+    {
+      "path": "web/public/fonts/geist-500.woff2",
+      "sha256": "6145bf6706dbc1b6686f04f871489cf724951f00b752745896ccdcac07639a53",
+      "bytes": 13296
+    },
+    {
+      "path": "web/public/fonts/geist-600.woff2",
+      "sha256": "edde7cc4e2719898f981a6d970a756030fff75a8ed36dd6a457a60181b889ebf",
+      "bytes": 13372
+    },
+    {
+      "path": "web/public/fonts/jetbrains-mono-400.woff2",
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "bytes": 21168
+    },
+    {
+      "path": "web/public/fonts/jetbrains-mono-500.woff2",
+      "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "bytes": 21832
+    },
+    {
+      "path": "web/public/fonts/jetbrains-mono-600.woff2",
+      "sha256": "400c6bfda18d5d14acad1c15d6dcb9f8e13c015e7286317e0b9a482539bef147",
+      "bytes": 21860
+    },
+    {
+      "path": "web/public/favicon.ico",
+      "sha256": "d45dc0f9a1b50c9660d2f8ac9163818bc0fd57bf8a36b0077f3c651d7462ce5c",
+      "bytes": 4179
+    },
+    {
+      "path": "web/public/icon-192.png",
+      "sha256": "e0f5bff11375691165af4011d60103c54b708b96a973e5f6c4297c5fc7799990",
+      "bytes": 11420
+    },
+    {
+      "path": "web/src/components/FileExplorer.tsx",
+      "sha256": "010172411cb5d3b241ee970cd4528f61034ea56e599e3ca8cca1ee52c99c9e3f",
+      "bytes": 21174
+    },
+    {
+      "path": "web/src/components/FilePreview.tsx",
+      "sha256": "7961d9c6502a27c91e12fa1c113af88836e8c25f5e62a439fadaba5e22574454",
+      "bytes": 45839
+    },
+    {
+      "path": "web/src/components/CopyButton.tsx",
+      "sha256": "6807c98fdd6ea2f4f9d016058536e5d2a213d8c627a8c5824497823702428958",
+      "bytes": 2179
+    },
+    {
+      "path": "web/src/components/MarkdownContent.tsx",
+      "sha256": "165e68ce47f0038cd007ed15a17daa743302d53f66f8ad73e23c7f9a2d90d797",
+      "bytes": 9963
+    },
+    {
+      "path": "web/src/components/filePreviewContext.ts",
+      "sha256": "7363010e491b8eca404ba4a0e9830738b2f6285ab70ca2dd28d29d21a37a87e4",
+      "bytes": 658
+    },
+    {
+      "path": "web/src/components/history/AgentLogo.tsx",
+      "sha256": "cffcc4c010b3e09c16a10ebb48931bf9e31e0d59357fa81a64471e305766ff8e",
+      "bytes": 2892
+    },
+    {
+      "path": "web/src/components/history/HistoryColumn.tsx",
+      "sha256": "3338d74f143b73e86d178a07bbf966e1e6471d5cedc62aa737969f7074f2ba30",
+      "bytes": 13525
+    },
+    {
+      "path": "web/src/components/history/VersionView.tsx",
+      "sha256": "7a9b31a044df3d8b59aa6bbb99d149f49ae7032e89a4b16930d91a8bca342c46",
+      "bytes": 3358
+    },
+    {
+      "path": "web/src/components/history/historyModel.ts",
+      "sha256": "1986d7ded333f4c39dddc8bc602f2caaa4d076f871f76ccade5e8453e7620006",
+      "bytes": 15924
+    },
+    {
+      "path": "web/src/components/history/historyTint.ts",
+      "sha256": "1c37230621ddfe231b247a15d71b205716c581bca219a48850453177790dc186",
+      "bytes": 2931
+    },
+    {
+      "path": "web/src/components/history/useHistoryPanel.tsx",
+      "sha256": "1ec9fe92282b55761375923155118282f2a6649d3b14c7ea6c180701d5e9103a",
+      "bytes": 12119
+    },
+    {
+      "path": "web/src/components/panel/AnnotateOverlay.tsx",
+      "sha256": "877b4862101eff22c99ec0b785a72a2a78bd3b965322b8f9bbcd062bc2f2a586",
+      "bytes": 8846
+    },
+    {
+      "path": "web/src/components/panel/PanelMoreMenu.tsx",
+      "sha256": "33a338277065e6ae2e43b4d16f831fbe78dde51128f438fecaacbca010e7bfe4",
+      "bytes": 5541
+    },
+    {
+      "path": "web/src/components/preview/DocPreview.tsx",
+      "sha256": "3a61c1797da9cb512f5ef4e595d935419a072326ca6ac7bfeac64df9f32d14a5",
+      "bytes": 3475
+    },
+    {
+      "path": "web/src/components/preview/DocumentNav.tsx",
+      "sha256": "b148caf08dfc629b0c10e0bbeb5de6acebeb8b4b2fbd2b65cc904bd848b29009",
+      "bytes": 3737
+    },
+    {
+      "path": "web/src/components/preview/DocumentPreview.tsx",
+      "sha256": "c5d3d4ff77ec128af53daa371df80bb77f5f7b39a171e2cffbee860f26e10788",
+      "bytes": 9589
+    },
+    {
+      "path": "web/src/components/preview/DocxPreview.tsx",
+      "sha256": "4141d759e7e46e272431b004645ec725c0a5fe35378b4fb1bdfd67c799f18846",
+      "bytes": 4069
+    },
+    {
+      "path": "web/src/components/preview/NavControls.tsx",
+      "sha256": "92d80456fc365b96b1e25b302490e65e198baf8283be401226a34ea43586cc7a",
+      "bytes": 2176
+    },
+    {
+      "path": "web/src/components/preview/PdfPreview.tsx",
+      "sha256": "f5b25196832cdc2d72d984ad8280020049b6fdb5d93247b86849f2b791cf7ce9",
+      "bytes": 14236
+    },
+    {
+      "path": "web/src/components/preview/SandboxedDocumentFrame.tsx",
+      "sha256": "0ecbd9ef45e40bcb8f25dedadef512e98cec987ea4a257cf092d3b016a283518",
+      "bytes": 3167
+    },
+    {
+      "path": "web/src/components/preview/SheetGrid.tsx",
+      "sha256": "877a83ea651900fbd54e71e4cce75681352e70cafb06d6f67f3c0764e5cad2db",
+      "bytes": 7664
+    },
+    {
+      "path": "web/src/components/preview/SheetPreview.tsx",
+      "sha256": "a449be8f72389d8c14482fe065498ddadc23bfe2b1bdb9f16e5d7cd1f08addce",
+      "bytes": 4713
+    },
+    {
+      "path": "web/src/components/preview/docWorker.ts",
+      "sha256": "fa44863afa07559d0d479700b16653dab13866447d57c2cfa5d26c03590c95b4",
+      "bytes": 1566
+    },
+    {
+      "path": "web/src/components/preview/documentController.ts",
+      "sha256": "36b0a4ce64a26b9e95a5a3ba83c2c873ea33e3bd2257823a131d9a4862a5653e",
+      "bytes": 1806
+    },
+    {
+      "path": "web/src/components/preview/documentSanitize.ts",
+      "sha256": "666c82b0a02519c247960740b43698335cc3b96b98f09faf9b99b0ac55ecd7d7",
+      "bytes": 4497
+    },
+    {
+      "path": "web/src/components/preview/pdfDocumentOptions.ts",
+      "sha256": "45060f2c30d70b5540e972cbb3cfd8bdc8d9ac21ef7ebda25bf7105698ec916a",
+      "bytes": 1119
+    },
+    {
+      "path": "web/src/components/preview/pdfTextLayer.css",
+      "sha256": "57150d89cc3c6aec767af4c07389a8d6eb35938843e13e8481e89f185cd1e20c",
+      "bytes": 3395
+    },
+    {
+      "path": "web/src/components/preview/sheetModel.ts",
+      "sha256": "37c65e33a9e9b9e455cdcd29ff9f34678613267d0d35bf072bfee41e87704c23",
+      "bytes": 7046
+    },
+    {
+      "path": "web/src/components/preview/sheetWorker.ts",
+      "sha256": "4a83976a20caf064c3d22cb95a02c957b6f38ed51e58808ed90d3918a91c249a",
+      "bytes": 1268
+    },
+    {
+      "path": "web/src/components/preview/types.ts",
+      "sha256": "47c2b774c3d7b56d6e78ff0746df3da37b4b96e6021562d509e36d293c18d293",
+      "bytes": 2079
+    },
+    {
+      "path": "web/src/components/preview/zipGuard.ts",
+      "sha256": "0f85abfb37f666ea6e115238b3c24e976ce986884d2481622ced368c6ca97c43",
+      "bytes": 4068
+    },
+    {
+      "path": "web/src/components/preview/zoom.ts",
+      "sha256": "e9e578f46c6d969c4508713bf7fe88689c9f6b3ec8b312adab310eac70655a0d",
+      "bytes": 1757
+    },
+    {
+      "path": "web/src/hooks/useCopyToClipboard.ts",
+      "sha256": "8b456275eb0798ac01b80cb32e2aa913cb07de99d74a135769e425f2c0b403e0",
+      "bytes": 2284
+    },
+    {
+      "path": "web/src/hooks/useFileHistory.ts",
+      "sha256": "fc793371981dedeb3e06bf72fad797a5b50d0a4ca29b9f674ee12d483177e3c0",
+      "bytes": 16498
+    },
+    {
+      "path": "web/src/hooks/useFiles.ts",
+      "sha256": "fd35a3b15413c849d0ec01c88e09729095e2c21d3f314ce31024975bb9bcf8f2",
+      "bytes": 5789
+    },
+    {
+      "path": "web/src/hooks/usePanelState.ts",
+      "sha256": "3b5f67fd33c59aac0daca1ad432459e3995755d791fc7729edd0335c8571c076",
+      "bytes": 9527
+    },
+    {
+      "path": "web/src/hooks/useWorkspaceUpload.ts",
+      "sha256": "ab49b4a1505ca334858b3ebee5cf61fee661e4b835bc096b19e94f88376b4950",
+      "bytes": 3063
+    },
+    {
+      "path": "web/src/types.ts",
+      "sha256": "6f190beb0a727ec4cb84cc69ed491affac9f216d23447ea9ced8a06de3605802",
+      "bytes": 58448
+    },
+    {
+      "path": "web/src/utils/annotations.ts",
+      "sha256": "0f7712d5e4db51b9ff65158e2c260df9ce5dfe3f1f8ba9bb1210b0fb3a0672eb",
+      "bytes": 7997
+    },
+    {
+      "path": "web/src/utils/chatTransform.ts",
+      "sha256": "99e789fd9e2a82499a7912033ce7c6cb78542023385978f6822cdcd8510c3dad",
+      "bytes": 90172
+    },
+    {
+      "path": "web/src/utils/clientPlatform.ts",
+      "sha256": "3e1c6999c65eca657005aa9961dc3faf8d327a94e24a264204eed18d54d9a891",
+      "bytes": 2866
+    },
+    {
+      "path": "web/src/utils/panelSelectors.ts",
+      "sha256": "1384f9dbc0fbdedeb9863dede66ac491c2db33b56ec0f2ec4849e62fbffcdf46",
+      "bytes": 6125
+    },
+    {
+      "path": "web/src/utils/pathDetection.ts",
+      "sha256": "7639862eafa2df8cf97f8ea0e6008e82f913fbe7b07d0e08932a0e2f8ffa3f01",
+      "bytes": 4886
+    },
+    {
+      "path": "web/vendor/xlsx-0.20.3.tgz",
+      "sha256": "8dc73fc3b00203e72d176e85b50938627c7b086e607c682e8d3c22c02bb99fe8",
+      "bytes": 2409319
+    },
+    {
+      "path": "web/vite.config.ts",
+      "sha256": "b810d6e8e6d084ecfe6863bc7702bbadf1b8e9ef8a9c225a9fb0c7cbf0ed8340",
+      "bytes": 3703
+    }
+  ],
+  "replaced": [
+    {
+      "path": "agent_os/agent/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "app_sha256": "acc8646c8e375e7693ca4493be7acc8088f0d8ac1915fc96c6c6e255e9af6ec4",
+      "reason": "The app's version imports the whole agent loop (about 0.4 s); the plugin needs only file-level modules from this package."
+    },
+    {
+      "path": "agent_os/agent/transports/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "app_sha256": "3249db0e4beec6ec4658846fa5d27fb76d317c8fc680f4727cf910935da5c6fb",
+      "reason": "The app's version imports every transport (psutil, the ACP package, the Claude SDK, the prompt builder); the plugin needs only the stand-in sdk_transport below."
+    },
+    {
+      "path": "agent_os/agent/transports/sdk_transport.py",
+      "sha256": "bf30dce5ff4e6a57bdbf0cc2499753873a3eb97c79c5b0febc2a63b2731862a8",
+      "bytes": 1269,
+      "app_sha256": "89b405741cc91e388b004c758ee294e186ee2926e7d3b9d6a2c92fbea206b157",
+      "reason": "session_import._claude_dirs imports SDKTransport for claude_project_slug only; the stand-in holds that one method, copied from the app and compared with it by --check."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The memory reader: one file read whole, every rule under .of .pmr. The
+   entries' rules are the project page's former Memory tab (the prototype's
+   memory rules), moved here. The column is the reader's own, centred in the
+   page: a comfortable line for text, and no empty column beside it. */
+
+.of .pmr { max-width: 820px; margin: 0 auto; }
+
+/* the slim top: back to the project, the four files, the current one's count and size; it stays in view */
+.of .pmr .mtop { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 6px 22px; min-height: 52px; margin: 0 -12px 10px; padding: 8px 12px;
+  background: var(--card); }
+.of .pmr .mtop .crumb { flex: 0 1 auto; min-width: 0; max-width: 34%; height: 34px; margin: 0 0 0 -9px; }
+.of .pmr .mtop .crumb .cr { max-width: none; }
+.of .pmr .msw { display: inline-flex; align-items: center; gap: 22px; flex: none; }
+.of .pmr .msw button { padding: 4px 0; font-size: 15px; color: var(--muted); letter-spacing: -0.008em; white-space: nowrap; transition: color .12s; }
+.of .pmr .msw button:hover { color: var(--ink-2); }
+.of .pmr .msw button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.of .pmr .mmeta { margin-left: auto; display: inline-flex; align-items: center; gap: 14px; flex: none; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.of .pmr .mmeta .by { display: inline-flex; gap: 3px; }
+.of .pmr .mmeta .cnt { display: inline-flex; align-items: center; gap: 5px; cursor: default; }
+.of .pmr .mmeta .tk { cursor: default; }
+
+/* the file */
+.of .pmr .mem { min-height: 50vh; padding-bottom: 40px; }
+.of .pmr .ents { display: flex; flex-direction: column; }
+.of .pmr .ent { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(52px, auto); column-gap: 14px; padding: 10px 12px; border-radius: 10px; outline: none; cursor: default; transition: background .1s; scroll-margin: 80px; }
+.of .pmr .ent:hover { background: var(--hover); }
+.of .pmr .ent[aria-selected="true"] { background: var(--selected); }
+.of .pmr .ent:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+.of .pmr .ent .who { position: relative; height: 23px; display: flex; align-items: center; }
+.of .pmr .ent .who .ed { position: absolute; left: 10px; top: 13px; width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
+.of .pmr .ent .who .me { display: grid; place-items: center; width: 18px; height: 18px; color: var(--ink-2); }
+.of .pmr .ent .txt { min-width: 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.of .pmr .ent .dch { display: inline-block; margin-left: 6px; color: var(--muted); vertical-align: 0; transition: rotate .14s; }
+.of .pmr .ent[data-open="true"] .dch { rotate: 90deg; }
+.of .pmr .ent .acts { position: absolute; top: 7px; right: 8px; display: flex; gap: 2px; opacity: 0; pointer-events: none; transition: opacity .1s; }
+.of .pmr .ent:hover .acts, .of .pmr .ent:focus-within .acts { opacity: 1; pointer-events: auto; }
+.of .pmr .acts button { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; color: var(--ink-2); }
+.of .pmr .acts button:hover { background: var(--card); color: var(--ink); }
+.of .pmr .acts button:disabled { opacity: .4; pointer-events: none; }
+.of .pmr .ent.editing { grid-template-columns: 20px minmax(0, 1fr); background: var(--hover); }
+.of .pmr .ent textarea { display: block; width: calc(100% + 20px); margin: -6px 0 0 -10px; resize: none; overflow: hidden; font: inherit; font-size: 15px; line-height: 1.6;
+  color: var(--ink); background: var(--card); border: 0; border-radius: 8px; padding: 6px 10px; outline: none;
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+.of .pmr .ent textarea.d { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.of .pmr .ent textarea.goal { font: 13.5px/1.7 var(--mono); }
+.of .pmr .ebar { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+.of .pmr .btn-q { flex: none; height: 30px; padding: 0 11px; border-radius: 8px; font-size: 12.5px; color: var(--ink-2); }
+.of .pmr .btn-q:hover { background: var(--selected); color: var(--ink); }
+.of .pmr .btn-p { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 13px; border-radius: 8px; font-size: 12.5px; font-weight: 500; color: #fff; background: var(--accent); }
+.of .pmr .btn-p:hover { filter: brightness(1.06); }
+.of .pmr .btn-p:disabled { opacity: .6; cursor: default; }
+.of .pmr .none { padding: 10px 12px 4px 46px; color: var(--muted); }
+.of .pmr .ent .src { display: flex; align-items: center; gap: 6px; max-width: 100%; margin-top: 7px; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: left; }
+.of .pmr .ent .src span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.of .pmr .ent .src .ic { flex: none; }
+.of .pmr .ent .src:hover { color: var(--ink); }
+.of .pmr .addp { display: inline-flex; align-items: center; gap: 8px; height: 36px; margin: 6px 0 0; padding: 0 12px; border-radius: 9px; font-size: 13.5px; color: var(--muted); transition: background .12s, color .12s; }
+.of .pmr .addp:hover { background: var(--hover); color: var(--ink); }
+
+/* the words: inline Markdown, a long entry folded to its first lines (data-fold is measured, Reader.tsx) */
+.of .pmr .ent .tx[data-wb] strong { font-weight: inherit; }
+.of .pmr .ent:not([data-open="true"]) .tx[data-fold="1"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--clamp, 3); overflow: hidden; }
+.of .pmr .ent:has(.tx[data-fold="1"]) { cursor: pointer; }
+.of .pmr .ent strong, .of .pmr .sh strong, .of .pmr .mnu strong { font-weight: 600; }
+.of .pmr .ent code, .of .pmr .sh code, .of .pmr .mnu code { font: .86em/1 var(--mono); padding: 1px 4px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 5%, transparent); overflow-wrap: anywhere; }
+.of .pmr .ent a { color: var(--accent-text); text-decoration: none; }
+.of .pmr .ent a:hover { text-decoration: underline; }
+.of .pmr .ent .inert { color: var(--ink-2); }
+.of .pmr .ent del { color: var(--muted); }
+/* the date it starts with, quiet, where the actions appear on hover */
+.of .pmr .ent .dt { grid-column: 3; grid-row: 1; align-self: start; justify-self: end; height: 24px; line-height: 24px; padding-right: 2px; font-size: 12.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap; transition: opacity .1s; cursor: default; }
+.of .pmr .ent:hover .dt, .of .pmr .ent:focus-within .dt { opacity: 0; }
+/* the detail lines, opened: notes under the entry */
+.of .pmr .notes { margin: 8px 0 2px; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.of .pmr .notes li { position: relative; margin: 3px 0; padding-left: 16px; }
+.of .pmr .notes li.item::before { content: ""; position: absolute; left: 3px; top: .74em; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); opacity: .8; }
+.of .pmr .notes li.num { padding-left: 24px; }
+.of .pmr .notes .nn { position: absolute; left: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.of .pmr .notes li.line { padding-left: 0; }
+.of .pmr .notes li.sup { padding-left: 0; margin-top: 7px; font-size: 13px; color: var(--muted); }
+.of .pmr .notes .sl { margin-right: 8px; font-size: 12px; font-weight: 500; }
+
+/* sections: the file's own headings, its entries under them */
+.of .pmr .sec + .sec { margin-top: 22px; }
+.of .pmr .sh { position: relative; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 8px 2px 12px; }
+.of .pmr .sh h2 { flex: 0 1 auto; min-width: 0; margin: 0; font-size: 16.5px; line-height: 1.4; font-weight: 600; letter-spacing: -0.012em; color: var(--ink); overflow-wrap: anywhere; }
+.of .pmr .sh button { flex: none; margin-left: auto; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); opacity: 0; transition: opacity .1s; }
+.of .pmr .sh:hover button, .of .pmr .sh button:focus-visible { opacity: 1; }
+.of .pmr .sh button:hover { background: var(--hover); color: var(--ink); }
+
+/* the lists that open under a button: the top's sections, the section a new entry goes to */
+.of .pmr .mnu { position: relative; min-width: 0; }
+.of .pmr .mnu .mb { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 13.5px; color: var(--muted); white-space: nowrap; transition: background .12s, color .12s; }
+.of .pmr .mnu .mb:hover, .of .pmr .mnu .mb[aria-expanded="true"] { background: var(--hover); color: var(--ink); }
+.of .pmr .mnu .mb .ic { flex: none; }
+.of .pmr .mnu .jl { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.of .pmr .mlist { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 220px; width: max-content; max-width: min(380px, calc(100vw - 24px)); max-height: min(60vh, 440px); overflow: auto;
+  padding: 5px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 14px 36px rgba(0, 0, 0, .14); overscroll-behavior: contain; }
+.of .pmr .mlist[data-align="right"] { left: auto; right: 0; }
+.of .pmr .mlist button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 7px 10px; border-radius: 8px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); text-align: left; outline: none; }
+.of .pmr .mlist button:hover, .of .pmr .mlist button:focus-visible { background: var(--hover); color: var(--ink); }
+.of .pmr .mlist button[aria-current="true"] { color: var(--ink); font-weight: 600; }
+.of .pmr .mlist .ml { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.of .pmr .mlist .ma { flex: none; font-size: 12px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.of .pmr .mjump { flex: 0 1 auto; margin-left: -8px; }
+.of .pmr .mjump .mb { max-width: 260px; }
+.of .pmr .esec { margin-right: auto; margin-left: -8px; }
+.of .pmr .esec .mb { max-width: 340px; height: 30px; font-size: 12.5px; }
+
+/* Goals: the file as Markdown, its pencil at the top right */
+.of .pmr .ent.goal { grid-template-columns: minmax(0, 1fr) 36px; padding: 14px 12px 14px 16px; }
+.of .pmr .ent.goal:hover { background: none; }
+.of .pmr .ent.goal .acts { top: 10px; }
+.of .pmr .ent.editing.goal { grid-template-columns: minmax(0, 1fr); background: none; padding: 12px 6px 12px 16px; }
+.of .pmr .plain { white-space: pre-wrap; }
+.of .pmr .md { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.of .pmr .md > :first-child { margin-top: 0; }
+.of .pmr .md > :last-child { margin-bottom: 0; }
+.of .pmr .md h1 { font-size: 24px; line-height: 1.25; letter-spacing: -0.025em; margin: 0 0 14px; font-weight: 600; }
+.of .pmr .md h2 { font-size: 18px; letter-spacing: -0.015em; margin: 30px 0 10px; font-weight: 600; }
+.of .pmr .md h3, .of .pmr .md h4 { font-size: 15.5px; margin: 24px 0 8px; font-weight: 600; }
+.of .pmr .md p { margin: 0 0 14px; }
+.of .pmr .md ul, .of .pmr .md ol { margin: 0 0 14px; padding-left: 22px; }
+.of .pmr .md ul { list-style: disc; } .of .pmr .md ol { list-style: decimal; }
+.of .pmr .md li { margin: 4px 0; }
+.of .pmr .md li::marker { color: var(--muted); }
+.of .pmr .md li > input[type="checkbox"] { margin: 0 6px 0 -2px; vertical-align: -1px; }
+.of .pmr .md code { font: 12.5px var(--mono); background: var(--hover); padding: 2px 5px; border-radius: 5px; }
+.of .pmr .md pre { background: var(--hover); border-radius: 12px; padding: 14px 18px; overflow-x: auto; margin: 0 0 16px; }
+.of .pmr .md pre code { background: none; padding: 0; font-size: 12.5px; line-height: 1.65; }
+.of .pmr .md a { color: var(--accent-text); text-decoration: none; }
+.of .pmr .md a:hover { text-decoration: underline; }
+.of .pmr .md .inert { color: var(--ink-2); }
+.of .pmr .md blockquote { margin: 0 0 14px; padding: 0 0 0 14px; border-left: 2px solid var(--border); color: var(--ink-2); }
+.of .pmr .md hr { border: 0; height: 1px; background: var(--border); margin: 26px 0; }
+.of .pmr .md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 13.5px; margin: 0 0 18px; }
+.of .pmr .md th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.of .pmr .md th, .of .pmr .md td { padding: 7px 22px 7px 0; border-bottom: 1px solid var(--border); }
+.of .pmr .md img { max-width: 100%; }
+
+@media (max-width: 860px) {
+  .of .pmr .mtop { flex-wrap: wrap; margin: 0 -8px 8px; padding: 6px 8px; }
+  .of .pmr .mtop .crumb { flex: 1 1 0; max-width: none; }
+  .of .pmr .mmeta { margin-left: auto; }
+  .of .pmr .msw { order: 3; flex: 1 0 calc(100% - 96px); gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .of .pmr .mjump { order: 4; flex: none; margin: 0 -4px 0 auto; }
+  .of .pmr .mjump .jl { display: none; }
+  .of .pmr .mjump .mlist { left: auto; right: 0; }
+  .of .pmr .esec .mb { max-width: 200px; }
+  .of .pmr .msw button { font-size: 14.5px; }
+  .of .pmr .ent { grid-template-columns: 18px minmax(0, 1fr) minmax(44px, auto); column-gap: 12px; padding: 10px 8px; }
+  .of .pmr .sh { padding-left: 8px; padding-right: 4px; }
+  .of .pmr .ent.editing { grid-template-columns: 18px minmax(0, 1fr); }
+  .of .pmr .ent.goal { grid-template-columns: minmax(0, 1fr) 32px; padding: 10px 4px 10px 8px; }
+  .of .pmr .ent.editing.goal { grid-template-columns: minmax(0, 1fr); padding: 10px 2px 10px 8px; }
+  .of .pmr .none { padding-left: 38px; }
+}
+@media (hover: none) {
+  .of .pmr .ent .acts { position: static; grid-column: 2 / 4; opacity: 1; pointer-events: auto; margin: 6px 0 0 -8px; }
+  .of .pmr .ent.goal .acts { position: absolute; grid-column: auto; margin: 0; }
+  .of .pmr .ent:hover .dt, .of .pmr .ent:focus-within .dt { opacity: 1; }
+  .of .pmr .sh button { opacity: 1; }
+}

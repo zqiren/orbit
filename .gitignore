@@ -1,0 +1,16 @@
+# Local environments and tool caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+.DS_Store
+.playwright-mcp/
+
+# Build output at the root
+/build/
+/dist/
+# The web build (pnpm -C web build), served by the program; rebuilt from web/
+/src/orbital_plugin/static/

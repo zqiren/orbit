@@ -1,0 +1,428 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The launcher's panel: prototypes/launcher/index.html, its panel only (the tokens, the panel, the tabs, the rows,
+   the finder, the picker, the marks with their room-left water, the states, the tooltips, both themes). Copied as
+   the prototype has it; what differs is said where it does: the fonts are files here (the host's policy allows
+   fonts from itself only), and inside the launcher's window the blur behind the panel is the window's own
+   material (`.shell`). */
+
+@font-face { font-family: 'Geist'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/geist-400.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/geist-500.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/geist-600.woff2') format('woff2'); }
+/* Chinese set one weight lighter than Latin (the prototype's Launch CJK face) */
+@font-face { font-family: 'Launch CJK'; font-weight: 400; src: local('PingFangSC-Regular'), local('PingFang SC Regular'); unicode-range: U+2E80-2FDF, U+3000-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF; }
+@font-face { font-family: 'Launch CJK'; font-weight: 500; src: local('PingFangSC-Regular'), local('PingFang SC Regular'); unicode-range: U+2E80-2FDF, U+3000-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF; }
+@font-face { font-family: 'Launch CJK'; font-weight: 600; src: local('PingFangSC-Medium'), local('PingFang SC Medium'); unicode-range: U+2E80-2FDF, U+3000-30FF, U+3100-31FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF; }
+
+/* ------------------------------------------------------------ tokens: Orbital's design system */
+:root {
+  color-scheme: light;
+  --font-sans: 'Geist', 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans SC', system-ui, sans-serif;
+  --font-launch: 'Launch CJK', var(--font-sans);
+  --text-2xs: 10px; --text-2xs-lh: 14px; --text-2xs-ls: .015em;
+  --text-xs: 12px;  --text-xs-lh: 16px;  --text-xs-ls: .005em;
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 14px;
+  --color-card: #FFFFFF;
+  --color-primary: #18181B; --color-secondary: #6E6E78; --color-muted: #8A8A94;
+  --color-accent: #539AF8;
+  --card: var(--color-card); --ink: var(--color-primary); --ink-2: var(--color-secondary); --muted: var(--color-muted);
+  --accent: var(--color-accent); --tile: transparent;
+  --sans: var(--font-sans);
+  --page: #D5D8DD;
+  --tile-sf: #FFFFFF; --tile-line: rgb(16 24 40 / .12); --tile-line-on: rgb(16 24 40 / .24); --tile-ring: rgb(24 24 27 / .07);
+  --used: #18181B; --used-bar: color-mix(in srgb, var(--used) 34%, transparent);
+  --amb-top: #EBB43C; --amb: #D69C22;
+  --mt-track: rgb(24 24 27 / .10);
+  --tce: 0px;
+  --tcn: 0px;
+  --faint: #A3A3AB;
+  --sel: rgb(24 24 27 / .055); --sel-hover: rgb(24 24 27 / .035);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-card: #1E2126;
+  --color-primary: #E8EAED; --color-secondary: #A3A7AF; --color-muted: #7F848D;
+  --tile: #FFFFFF;
+  --page: #0B0C0E;
+  --tile-sf: #30353C; --tile-line: rgb(255 255 255 / .10); --tile-line-on: rgb(255 255 255 / .22); --tile-ring: rgb(255 255 255 / .08);
+  --used: #E8EAED; --used-bar: color-mix(in srgb, var(--used) 42%, transparent);
+  --amb-top: #DDAE4C; --amb: #C29731;
+  --mt-track: rgb(232 234 237 / .10);
+  --faint: #6C717A;
+  --sel: rgb(255 255 255 / .075); --sel-hover: rgb(255 255 255 / .045);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--page); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; letter-spacing: -0.003em; overflow: hidden; }
+html.shell, html.shell body { background: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; border-radius: 6px; }
+
+/* ------------------------------------------------------------ the agent marks: one tile for every agent and every state */
+.mk { position: relative; display: block; flex: none; isolation: isolate; overflow: hidden; border-radius: 25.83%; }
+.mk > * { position: absolute; inset: 0; }
+.mk svg { display: block; overflow: visible; }
+.mk .sf { background: var(--tile-sf); }
+.mk::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 .5px var(--tile-line); transition: box-shadow .12s; }
+/* the water 1px inside the tile (marks.ts RIM, its corners concentric): every tile, with water or without, keeps the
+   same rim of surface and the same edge, so the water never makes a tile look larger or another shape */
+.mk .wat { z-index: 1; overflow: hidden; border-radius: inherit; }
+.mk > .wat { inset: 1px; }
+.mk > .lg { z-index: 2; }
+:root { --wash: var(--used); --wa: 17%; --wl: 44%; }
+:root[data-theme="dark"] { --wash: #000; --wa: 44%; --wl: 42%; }
+.mk .wv { position: absolute; background: color-mix(in srgb, var(--wash) var(--wa), transparent); }
+.mk .wv.full { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+.mk .wv > .eg { position: absolute; left: 0; top: 0; }
+.mk .eg path { fill: none; stroke: color-mix(in srgb, var(--used) var(--wl), transparent); stroke-width: 2; }
+/* the surface drifts one way, one wavelength (24u, 20% of the 120u box, marks.ts) every 5s, so it loops with no seam:
+   at tile size a sway of a few pixels could not be seen */
+@keyframes wvA { from { transform: translateX(0); } to { transform: translateX(20%); } }
+:root[data-live="true"] .mk.wave .wv { animation: wvA 5s linear infinite; }
+.mk.old .wv { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .mk .wv { animation: none !important; } }
+/* an agent this page has no glyph for: its image, or its two letters, in the glyphs' fitted square (MARK_FIT) */
+.mk > .lg.im { display: grid; place-items: center; }
+.mk > .lg.im img { width: 62.5%; height: 62.5%; object-fit: contain; }
+.mk > .lg.im i { font-style: normal; font-size: 9px; line-height: 1; font-weight: 600; color: var(--ink-2); letter-spacing: .02em; }
+.mc { flex: none; width: 28px; height: 28px; display: inline-grid; place-items: center; }
+
+/* ------------------------------------------------------------ the launcher */
+.lp { position: absolute; left: 24px; top: 24px; width: 580px; }
+html.shell .lp { left: 0; top: 0; width: 100%; }
+.panel { position: relative; width: 100%; padding-bottom: 8px; border-radius: var(--radius-xl); background: var(--sk-bg); color: var(--ink);
+  font-family: var(--font-launch); font-size: 13px; line-height: 18px; letter-spacing: 0; font-weight: 400; font-synthesis: none;
+  backdrop-filter: var(--sk-fx); -webkit-backdrop-filter: var(--sk-fx);
+  box-shadow: var(--sk-edge); user-select: none; -webkit-user-select: none;
+  --tile-sf: var(--sk-tile); --tile-line: var(--sk-tline); --sel: var(--sk-sel); --sel-hover: var(--sk-selh); }
+/* in the launcher's window the blur is the system's material, behind the page (a page cannot see past its window):
+   the page lays the prototype's surface over it, as the prototype's material is drawn, and the edge just inside */
+html.shell .panel { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: var(--sh-line); }
+.ico { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.panel .ico > *, .dd .ico > *, .tt .ico > * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+.panel .ico.sm > *, .dd .ico.sm > *, .tt .ico.sm > * { stroke-width: 1.2px; }
+
+.top { display: flex; align-items: center; height: 48px; padding: 0 12px 0 20px; }
+.door { flex: none; width: 28px; height: 28px; border-radius: var(--radius-md); display: grid; place-items: center; transition: background .12s; }
+.door img { width: 18px; height: 18px; display: block; }
+.door:hover { background: var(--sel-hover); }
+.tabs { display: inline-flex; gap: 16px; margin-left: 12px; }
+.tabs button { display: inline-grid; align-content: center; height: 28px; padding: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--ink-2); white-space: nowrap; transition: color .12s; }
+.tabs button::after { content: attr(data-l); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.top .sp { flex: 1; }
+.find { flex: none; display: flex; align-items: center; height: 28px; border-radius: var(--radius-md); transition: background .12s; }
+.find .mg { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--radius-md); color: var(--ink-2); transition: background .12s, color .12s; }
+.find .mg:hover { background: var(--sel-hover); color: var(--ink); }
+#q { width: 1px; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; font-size: 13px; color: var(--ink); opacity: 0; transition: width .16s cubic-bezier(.2,.8,.3,1); }
+#q::placeholder { color: var(--muted); }
+.find.on { background: var(--sel); }
+.find.on .mg:hover { background: none; }
+.find.on #q { width: 230px; padding-right: 10px; opacity: 1; }
+.ctx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0 12px 8px; }
+.pchip { min-width: 0; max-width: 320px; height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 2px 0 8px; border-radius: var(--radius-sm); font-size: 12px; line-height: 16px; color: var(--ink);
+  background: var(--sel); }
+.pchip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pchip > .ico { color: var(--muted); }
+.pchip .x { flex: none; width: 20px; height: 20px; border-radius: var(--radius-xs); display: grid; place-items: center; color: var(--muted); }
+.pchip .x:hover { background: var(--sel); color: var(--ink); }
+.newb { height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 6px; border-radius: var(--radius-sm); font-size: 12px; line-height: 16px; color: var(--muted); transition: background .12s, color .12s; }
+.newb:hover, .newb[aria-pressed="true"], .newb.on { color: var(--ink); background: var(--sel-hover); }
+
+.list { max-height: calc(8 * var(--rh)); overflow-y: auto; overscroll-behavior: contain; padding: 0 8px;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 16%, transparent) transparent; }
+.list:empty { display: none; }
+.item { border-radius: var(--radius-md); }
+.item[data-cur="true"] { background: var(--sel); }
+/* no second, fainter mark for the row under the pointer: the pointer moving onto a row selects it (Panel.tsx) */
+mark.hit { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 3px; }
+
+.panel { --tcw: 44px; --rh: 52px; }
+.row { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; width: 100%; height: var(--rh); padding: 0 12px; text-align: left; cursor: default; }
+.row > * { grid-row: 1; }
+.row > .mc { grid-column: 1; }
+.row > .tx { grid-column: 2; min-width: 0; display: grid; }
+.row .t1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink); }
+.row .t2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--muted); }
+.row > .meta { grid-column: 3; display: flex; align-items: center; gap: 12px; min-width: 0; font-size: 12px; line-height: 16px; white-space: nowrap; }
+.row .pc { min-width: 0; max-width: 120px; display: flex; justify-content: flex-end; color: var(--muted); }
+.row .pc:empty { display: none; }
+.row .tc { flex: none; width: var(--tcw); min-width: 0; display: flex; justify-content: flex-end; align-items: center; color: var(--faint); font-variant-numeric: tabular-nums; }
+.row .tm { pointer-events: none; }
+.row .pj, .row .fo { min-width: 0; max-width: calc(100% + 8px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 4px; margin: -2px -4px; border-radius: var(--radius-xs);
+  font: inherit; color: inherit; transition: background .12s, color .12s; }
+.row .pj:hover, .row .fo:hover { color: var(--ink); background: var(--sel); }
+.row .enter { display: none; align-items: center; gap: 4px; color: var(--ink-2); }
+.item[data-cur="true"] .row .enter { display: inline-flex; }
+.item[data-cur="true"] .row .tm { display: none; }
+.item[data-cur="true"] .row .tc { width: max(var(--tcw), var(--tce)); }
+.item[data-cur="true"] .row .pc { max-width: calc(120px - max(0px, var(--tce) - var(--tcw))); }
+.panel.arts .list { --rh: 32px; max-height: calc(13 * var(--rh)); }
+.row .pk { width: 28px; height: 28px; }
+.row .ph { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; }
+.row .ph .mk { transition: box-shadow .12s; }
+.row .ph:hover .mk { box-shadow: 0 0 0 3px var(--tile-ring); }
+.row .ph:hover .mk::after { box-shadow: inset 0 0 0 .5px var(--tile-line-on); }
+.row .ph .phl { display: grid; place-items: center; color: var(--ink-2); font-size: 13px; line-height: 18px; font-weight: 600; }
+.pam { display: inline-flex; gap: 4px; }
+.pam .mk > .sf { display: none; } .pam .mk::after { box-shadow: none; }
+.item.p .row .pc, .item.p[data-cur="true"] .row .pc { max-width: none; }
+/* the Sessions tab's "New session" row: a session row's weight, its plus on a project's tile, its own hint's width */
+.item.nw .row .phl { display: grid; place-items: center; color: var(--ink-2); }
+.item.nw[data-cur="true"] .row .tc { width: max(var(--tcw), var(--tcn)); }
+/* ------------------------------------------------------------ the text area in the "New session" row's place, always
+   open (prototypes/launcher/send/src/send.css, option O): no new colour, no new border; the selected row's own tile,
+   rounding and background (only while it is the selected row); the panel's ink, secondary ink and muted ink */
+/* the row's grid (.row): the tile, the words; the tile stays at the first line */
+.cmp { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 12px; align-items: start;
+  padding: 12px 12px 8px; cursor: text; }
+.cmp > .mc { grid-column: 1; grid-row: 1; width: 28px; height: 28px; }
+.item.nw .cmp .phl { display: grid; place-items: center; color: var(--ink-2); }
+/* one line where the row's title is (17px from the top, as in the 52px row), growing to six */
+.cmp > textarea { grid-column: 2 / 4; grid-row: 1; display: block; width: 100%; height: 18px; min-width: 0; margin: 5px 0 0; padding: 0;
+  border: 0; outline: none; background: none; resize: none; overflow-y: hidden; overflow-x: hidden;
+  font: inherit; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--ink); caret-color: var(--ink);
+  overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; -webkit-user-select: text;
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 16%, transparent) transparent; }
+.cmp > textarea:focus-visible { outline: none; }
+/* its placeholder is the row's own label, in the label's weight, muted: a place to type */
+.cmp > textarea::placeholder { color: var(--muted); font-weight: 500; opacity: 1; }
+/* the foot line: agent, project, Enter's hint */
+.cmp .ft { grid-column: 2 / 4; grid-row: 2; display: flex; align-items: center; gap: 2px; min-width: 0; height: 24px; margin: 8px -6px 0 -6px; }
+.ft .ch { flex: 0 1 auto; min-width: 0; height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 6px;
+  border-radius: var(--radius-sm); font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; transition: background .12s, color .12s; }
+.ft .ch:hover, .ft .ch.on { background: var(--sel); color: var(--ink); }
+.ft .ch .tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ft .ch.c-ag .tx { max-width: 168px; }
+.ft .ch.c-pr .tx { max-width: 150px; }
+.ft .ch .cmk { flex: none; display: grid; place-items: center; width: 16px; height: 16px; }
+.ft .ch .cmk:empty { display: none; }
+.ft .ch .cvw { display: contents; }
+.ft .ch .cv { flex: none; margin-left: -3px; color: var(--muted); }
+.ft .ch.c-pr.none .tx { color: var(--muted); }
+.ft .ch.c-pr { margin-left: 4px; }
+.ft .phl, .dd .phl { display: grid; place-items: center; color: var(--ink-2); }
+.ft .sp { flex: 1; min-width: 4px; }
+/* Enter's hint, the row's own (.row .enter), a click target too */
+.ft .hint { flex: none; height: 24px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: var(--radius-sm);
+  font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; transition: background .12s, color .12s; }
+.ft .hint:hover { background: var(--sel); color: var(--ink); }
+/* a session row selected: Enter is that row's, so the hint keeps its word, muted, without the Enter mark */
+.ft .hint.idle { color: var(--muted); }
+.ft .hint.idle > svg { display: none; }
+/* the foot line's project list, drawn as the picker */
+.dd.pl { width: 240px; padding: 4px; }
+.dd.pl .ddi { grid-template-columns: 22px minmax(0, 1fr); }
+.dd.pl .ddi .nm { grid-column: 2; }
+.dd.pl .ddi.nw .nm { color: var(--ink-2); }
+.dd .ddi .nm > .ico { flex: none; }
+.item.p .row .t2 { overflow: visible; }
+.row .fo { display: inline-flex; vertical-align: top; }
+/* a project's folder line, cut to its row by the page (logic.ts fitFolderLine); until it is measured, the same rule
+   here: the path before the folder gives way at its end, the folder itself (what the click opens) at its start only */
+.row .fo .hd { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .fo .tl { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; }
+.item.f .row .t1 { display: flex; align-items: baseline; }
+.item.f .row .t1 > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item.f .row .t1 > .nm { flex: 0 1 auto; }
+.row .t1 .aux { flex: 0 0 auto; max-width: 50%; margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.item[data-cur="true"] .row .t1 .aux { color: color-mix(in srgb, var(--muted) 92%, var(--ink)); }
+.fk { color: var(--ink-2); }
+.fk .pv { display: block; overflow: visible; }
+.pv .pg { fill: var(--pv-paper); }
+.pv .pe { fill: none; stroke: var(--pv-edge); stroke-width: 1; }
+:root { --pv-paper: #FFFFFF; --pv-edge: rgb(16 24 40 / .3); --pv-ink: #3A3E46;
+  --pv-head: #5DBB82; --pv-acc: #4F86E8; --pv-sld: #EF8A3A; --pv-pdf: #E0453E; --pv-d1: #F0776C; --pv-d2: #F2C04E; --pv-d3: #5FC37A; }
+:root[data-theme="dark"] { --pv-paper: #D6D8DC; --pv-edge: rgb(0 0 0 / .5); --pv-ink: #33363C;
+  --pv-head: #4FA872; --pv-acc: #3F74D2; --pv-sld: #DE7A2C; --pv-pdf: #CF3B35; --pv-d1: #DE6A60; --pv-d2: #DDAE40; --pv-d3: #50AD6A; }
+.probe { position: absolute; left: -9999px; top: 0; visibility: hidden; font-size: 12px; line-height: 16px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+/* the state: one dot on the tile's corner (blue done and not looked at, green running, yellow needs you, red error) */
+:root { --st-done: #007AFF; --st-run: #10A843; --st-need: #F7C000; --st-fail: #FD392F; }
+:root[data-theme="dark"] { --st-done: #0A84FF; --st-run: #30D158; --st-need: #FFD60A; --st-fail: #FF453A; }
+.sd { display: block; width: 8px; height: 8px; border-radius: 50%; }
+.sd.done { background: var(--st-done); } .sd.run { background: var(--st-run); }
+.sd.need { background: var(--st-need); } .sd.fail { background: var(--st-fail); }
+.row .mc { position: relative; }
+.row .bdg { position: absolute; left: 22.5px; top: -2.5px; z-index: 4; width: 8px; height: 8px; display: grid; place-items: center; }
+.am.cut .mk > .sf, .am.cut .mk > .wat, .am.cut .mk::after { -webkit-mask: radial-gradient(circle at 26.5px 1.5px, transparent 5.5px, #000 6px); mask: radial-gradient(circle at 26.5px 1.5px, transparent 5.5px, #000 6px); }
+.am.cut .mk > .wat { -webkit-mask: radial-gradient(circle at 25.5px .5px, transparent 5.5px, #000 6px); mask: radial-gradient(circle at 25.5px .5px, transparent 5.5px, #000 6px); }   /* its box is 1px in */
+.am { border-radius: 9px; }
+.am .mk { transition: box-shadow .12s; }
+.am:hover .mk, .am.on .mk { box-shadow: 0 0 0 3px var(--tile-ring); }
+.am:hover .mk::after, .am.on .mk::after { box-shadow: inset 0 0 0 .5px var(--tile-line-on); }
+/* the agents, under the tile that opened it, inside the panel */
+.dd { position: absolute; z-index: 6500; width: 300px; padding: 4px 4px 8px; border-radius: 12px; background: var(--sk-bg); color: var(--ink);
+  font-family: var(--font-launch); font-size: 13px; line-height: 18px; letter-spacing: 0; font-synthesis: none; user-select: none; -webkit-user-select: none;
+  backdrop-filter: var(--sk-fx); -webkit-backdrop-filter: var(--sk-fx); box-shadow: var(--sk-pop); animation: panel-in .12s ease both;
+  --tile-sf: var(--sk-tile); --tile-line: var(--sk-tline); --sel: var(--sk-sel); --sel-hover: var(--sk-selh); }
+@keyframes panel-in { from { opacity: 0; scale: .965; } }
+.dd .ddh, .dd .ddi { display: grid; grid-template-columns: 22px minmax(0, 1fr) 46px 46px; align-items: center; column-gap: 10px; padding: 0 8px; }
+/* a line with two places here: the other one at its end, a column of its own after the meters; the picker is wider by
+   that column, so the names and the meters keep their room */
+.dd.wide { width: 332px; }
+.dd.wide .ddh, .dd.wide .ddi { grid-template-columns: 22px minmax(0, 1fr) 46px 46px 22px; }
+.dd .ddh { height: 28px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.dd .ddh > span:first-child { grid-column: 1 / 3; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd .ddh > span:not(:first-child) { text-align: center; white-space: nowrap; }
+.dd .ddi { width: 100%; height: 32px; border-radius: var(--radius-md); text-align: left; }
+.dd .ddi[aria-current="true"] { background: var(--sel); }
+.dd .ddi .nm { min-width: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.dd .ddi .nm > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dd .ddi .nm .ico { color: var(--ink-2); }
+.dd .ddi[data-s="out"] .nm { color: var(--muted); }
+/* an agent's status (option A, prototypes/launcher/status/): a small sign at the end of the name's cell, in the
+   picker's muted ink (no new colour), the reason behind hover anywhere on the line. The mark and the name are not
+   redrawn; only a line that cannot be started here has its name muted, takes no highlight, no cursor and no click */
+.dd .ddi .nm .sg { flex: none; margin-left: auto; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 5px;
+  font-style: normal; color: var(--muted); transition: background .12s, color .12s; }
+.dd .ddi .nm .sg .ico { color: inherit; }
+.dd .ddi .nm .sg:hover { color: var(--ink-2); background: var(--sel); }
+.dd .ddi[data-x="no"] { cursor: default; }
+.dd .ddi[data-x="no"] .nm { color: var(--muted); }
+.dd .ddi[data-x="no"][aria-current="true"] { background: none; }
+/* the app's own icon on the marks' tile (marks.ts appMark, cut to its own shape): the tile's size, rounding and
+   edge; no surface of its own */
+.mk.app > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* a glyph on the plain tile (marks.ts plainTile): the terminal, a desktop app whose icon is not there */
+.mk > .lg.gx { display: grid; place-items: center; color: var(--ink-2); }
+/* a line that only brings its app forward says so, quietly, after the name (the name gives way first) */
+/* a line with no figure of room left: its name has the meters' room too (a quiet label after it stays whole) */
+.dd .ddi.nl .nm { grid-column: 2 / 5; }
+.dd .ddi .nm .aux { flex: none; font-style: normal; font-size: 12px; color: var(--muted); }
+/* the other place: its mark on a smaller tile at the line's end, a ring on it under the pointer as on a session's
+   tile (no menu) */
+.dd .ddi .op { grid-column: 5; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; }
+.dd .ddi .op .mk { transition: box-shadow .12s, opacity .12s; opacity: .78; }
+.dd .ddi[aria-current="true"] .op .mk { opacity: 1; }
+.dd .ddi .op:hover .mk { opacity: 1; box-shadow: 0 0 0 3px var(--tile-ring); }
+.dd .ddi .op:hover .mk::after { box-shadow: inset 0 0 0 .5px var(--tile-line-on); }
+.mt { position: relative; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--mt-track); overflow: hidden; }
+.mt > i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) * 100%); border-radius: 2px; background: var(--used-bar); }
+.mt.low > i { background: linear-gradient(var(--amb-top), var(--amb)); }
+.mtw { display: grid; place-items: center; height: 100%; }
+.mtb { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mtb .ico { margin-top: .5px; }
+.mtn { width: 8px; height: 1px; border-radius: 1px; background: var(--faint); opacity: .5; }
+.dd .ddi.nw { margin-top: 4px; }
+.dd .ddi.nw .nm { grid-column: 2 / -1; }
+.dd .dds { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.dd .ddi.nw .mc { color: var(--ink-2); }
+.dd .mc { width: 22px; height: 22px; }
+.list .empty { padding: 26px 12px; text-align: center; color: var(--muted); }
+/* the one quiet line at the panel's foot (Panel.tsx): the host away, or why a start was refused. The panel's muted
+   words, one line, no colour of its own; it sits in the bottom margin's place, which grows by its height, and at the
+   list's cap the list gives that height back, so the panel is never taller than without it (the window's size) */
+.panel { --nh: 24px; }
+.panel.noted { padding-bottom: calc(8px + var(--nh)); }
+.panel.noted .list { max-height: calc(8 * var(--rh) - var(--nh)); }
+.panel.arts.noted .list { max-height: calc(13 * var(--rh) - var(--nh)); }
+.note { position: absolute; left: 0; right: 0; bottom: 8px; height: var(--nh); padding: 4px 20px 0; font-size: 12px; line-height: 16px;
+  color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+
+/* the tooltip: the tonal surface with ink text */
+.tt { position: absolute; z-index: 7000; pointer-events: none; padding: 5px 9px; border-radius: var(--radius-md); background: var(--tn-bg); color: var(--ink); box-shadow: var(--tn-pop); font-family: var(--font-launch); font-size: var(--text-xs); line-height: var(--text-xs-lh); letter-spacing: var(--text-xs-ls);
+  white-space: nowrap; opacity: 0; transition: opacity .1s; }
+.tt[data-show="true"] { opacity: 1; }
+.tt b { display: block; font-weight: 500; }
+.tt span { display: block; opacity: .72; font-variant-numeric: tabular-nums; }
+.tt span { max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+.tt .tl { display: inline-flex; align-items: center; gap: 3px; font-style: normal; font-variant-numeric: tabular-nums; }
+.tt .pa { display: block; max-width: 400px; font-style: normal; white-space: normal; overflow-wrap: anywhere; }
+.tt .kb { margin-left: 8px; font-style: normal; color: var(--muted); }
+
+.door:focus-visible, .dash:focus-visible { outline-offset: 0; border-radius: var(--radius-md); }
+.dash { flex: none; width: 28px; height: 28px; margin-right: 2px; display: grid; place-items: center; border-radius: var(--radius-md); color: var(--ink-2); transition: background .12s, color .12s; }
+.dash:hover { background: var(--sel-hover); color: var(--ink); }
+
+/* ------------------------------------------------------------ read (prototypes/launcher/read/src/read.css, row A and
+   all read 1; docs/architecture.md §40): no new colour, no new border */
+/* the check at the selected row's end, before the time column, only on a row read can change (Panel.tsx draws it
+   only there): 14 on a 24 target, the foot line's chip height */
+.row .rd { display: none; flex: none; width: 24px; height: 24px; margin: -4px -6px; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); color: var(--ink-2); transition: background .12s, color .12s; }
+.item[data-cur="true"] .row .rd { display: inline-flex; }
+.row .rd:hover { background: var(--sel); color: var(--ink); }
+/* the double check in the top bar, the dashboard button's own look, before it (Panel.tsx draws it only while a row
+   shown can be read) */
+.top .allr { flex: none; width: 28px; height: 28px; margin-right: 2px; display: grid; place-items: center; border-radius: var(--radius-md);
+  color: var(--ink-2); transition: background .12s, color .12s; }
+.top .allr:hover { background: var(--sel-hover); color: var(--ink); }
+.allr:focus-visible { outline-offset: 0; border-radius: var(--radius-md); }
+
+/* ------------------------------------------------------------ the selected row opens to its result
+   (prototypes/launcher/result/src/result.css, option C "over the row", "Opening + ending"; docs/architecture.md §41):
+   the row's own surface grows down over the rows beneath (the tooltip's tonal surface under the row's tint, its shadow
+   once open); the list does not move. With no room below, the opened row rises by what is missing (--lift). No new
+   colour and no border. */
+.list { position: relative; }
+/* above the rows beneath and their dots (.bdg, z-index 4) */
+.item.s.open { position: relative; z-index: 10; background: none; }
+.item.s.open .row .t2 { color: var(--ink-2); text-overflow: clip; }
+.item .sf { position: absolute; left: 0; right: 0; top: 0; height: var(--rh); border-radius: var(--radius-md);
+  background: linear-gradient(var(--sel), var(--sel)), var(--tn-bg); box-shadow: 0 0 0 0 transparent;
+  transform: translateY(calc(-1 * var(--lift, 0px)));
+  transition: height .18s cubic-bezier(.2,.8,.3,1), transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s; }
+.item.grown .sf { height: var(--h, var(--rh)); box-shadow: var(--tn-pop); }
+.item.s.open .row { transform: translateY(calc(-1 * var(--lift, 0px))); transition: transform .18s cubic-bezier(.2,.8,.3,1); }
+.item > .xp { position: absolute; left: 52px; right: 12px; top: 44px; padding-bottom: 10px;
+  transform: translateY(calc(-1 * var(--lift, 0px))); opacity: 0;
+  transition: opacity .16s ease .05s, transform .18s cubic-bezier(.2,.8,.3,1); }
+.item.grown > .xp { opacity: 1; }
+/* a row opened again in place (marked read, its line's room changed): no motion */
+.item.now, .item.now * { transition: none !important; }
+.xb { font-size: 12px; line-height: 18px; color: var(--ink-2); overflow-wrap: anywhere; }
+.xb > * + * { margin-top: 6px; }
+.xb > .xbl + .xbl { margin-top: 2px; }
+.xb > .cont { margin-top: 0; }
+/* a new paragraph after the row's own line keeps the paragraph gap */
+.xp .xb > :first-child:not(.cont) { margin-top: 6px; }
+.xt { display: block; }
+.xt.cl { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+/* a list item: its mark (a number as written, or a bullet) in muted ink, the words hung after it */
+.xbl { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; }
+.xbl .xm { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 7px; }
+/* what is left out between the opening and the ending */
+.xb > .xsep { height: 14px; margin-top: 2px; font-size: 12px; line-height: 12px; color: var(--faint); letter-spacing: .1em; }
+.xb > .xsep + * { margin-top: 2px; }
+/* the page's measure of the opened words (never drawn) */
+.xprobe { position: absolute; left: -9999px; top: 0; visibility: hidden; pointer-events: none; }
+.xprobe.ln { white-space: nowrap; }
+
+/* ------------------------------------------------------------ the surfaces: the material (2), and the tonal surface (3) */
+:root {
+  --sk-bg: linear-gradient(180deg, rgb(255 255 255 / .72) 0%, rgb(255 255 255 / .70) 100%);
+  --sk-fx: blur(50px) saturate(2) contrast(.2) brightness(2.05);
+  --sk-line: 0 0 0 .5px rgb(0 0 0 / .13), inset 0 0 0 .5px rgb(255 255 255 / .5), inset 0 1px 0 rgb(255 255 255 / .8);
+  --sk-edge: var(--sk-line), 0 2px 3px rgb(0 0 0 / .03), 0 6px 16px rgb(0 0 0 / .06), 0 24px 56px rgb(0 0 0 / .10);
+  --sk-pop: var(--sk-line), 0 2px 4px rgb(0 0 0 / .04), 0 10px 28px rgb(0 0 0 / .14);
+  --sk-tile: rgb(255 255 255 / .74); --sk-tline: rgb(16 24 40 / .11); --sk-sel: rgb(24 24 27 / .065); --sk-selh: rgb(24 24 27 / .04);
+  --tn-bg: linear-gradient(180deg, #FFFFFF 0%, #F6F7F9 100%);
+  --tn-line: 0 0 0 .5px rgb(0 0 0 / .13), inset 0 1px 0 #FFFFFF;
+  --tn-pop: var(--tn-line), 0 2px 4px rgb(0 0 0 / .04), 0 6px 16px -4px rgb(0 0 0 / .14);
+  /* the edge inside the launcher's window: the material's outer hairline drawn just inside, and its inner light */
+  --sh-line: inset 0 0 0 .5px rgb(0 0 0 / .13), inset 0 0 0 1px rgb(255 255 255 / .5), inset 0 1.5px 0 rgb(255 255 255 / .6);
+}
+:root[data-mat="off"] {
+  --sk-bg: var(--tn-bg); --sk-fx: none; --sk-line: var(--tn-line);
+  --sk-tile: #FFFFFF; --sk-tline: rgb(16 24 40 / .12); --sk-sel: rgb(24 24 27 / .055); --sk-selh: rgb(24 24 27 / .035);
+}
+:root[data-theme="dark"] {
+  --sk-bg: linear-gradient(180deg, rgb(40 42 48 / .70) 0%, rgb(32 34 39 / .74) 100%);
+  --sk-fx: blur(50px) saturate(1.8) contrast(.4) brightness(.48);
+  --sk-line: 0 0 0 .5px rgb(0 0 0 / .6), inset 0 0 0 .5px rgb(255 255 255 / .10), inset 0 1px 0 rgb(255 255 255 / .09);
+  --sk-edge: var(--sk-line), 0 2px 4px rgb(0 0 0 / .25), 0 24px 56px rgb(0 0 0 / .45);
+  --sk-pop: var(--sk-line), 0 2px 4px rgb(0 0 0 / .25), 0 10px 28px rgb(0 0 0 / .45);
+  --sk-tile: rgb(255 255 255 / .085); --sk-tline: rgb(255 255 255 / .11); --sk-sel: rgb(255 255 255 / .08); --sk-selh: rgb(255 255 255 / .05);
+  --tn-bg: linear-gradient(180deg, #2A2D33 0%, #212328 100%);
+  --tn-line: 0 0 0 .5px rgb(0 0 0 / .6), inset 0 0 0 .5px rgb(255 255 255 / .07), inset 0 1px 0 rgb(255 255 255 / .07);
+  --tn-pop: var(--tn-line), 0 2px 4px rgb(0 0 0 / .25), 0 8px 20px -4px rgb(0 0 0 / .45);
+  --sh-line: inset 0 0 0 .5px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(255 255 255 / .10), inset 0 1.5px 0 rgb(255 255 255 / .09);
+}
+:root[data-theme="dark"][data-mat="off"] {
+  --sk-bg: var(--tn-bg); --sk-fx: none; --sk-line: var(--tn-line);
+  --sk-tile: #33373E; --sk-tline: rgb(255 255 255 / .10); --sk-sel: rgb(255 255 255 / .075); --sk-selh: rgb(255 255 255 / .045);
+}
+.panel .item[data-cur="true"] .t2 { color: color-mix(in srgb, var(--muted) 92%, var(--ink)); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

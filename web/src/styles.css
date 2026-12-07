@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* The app's theme tokens and global classes, unedited, and its components'
+   classes: Tailwind scans the vendored sources as well as these pages. */
+@import "../../vendor/web/src/index.css";
+@source "../../vendor/web/src";

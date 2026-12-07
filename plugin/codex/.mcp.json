@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "orbit": {
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "exec \"$HOME/.local/bin/orbit\" mcp codex"
+      ],
+      "env_vars": [
+        "ORBITAL_PLUGIN_DISPATCHED",
+        "ORBITAL_PLUGIN_DOCTOR",
+        "ORBITAL_PLUGIN_HOME",
+        "ORBITAL_PLUGIN_APP_DATA",
+        "ORBITAL_PLUGIN_APP_PID_DIR",
+        "ORBITAL_PLUGIN_SCAN_HOME",
+        "CODEX_HOME",
+        "ORBITAL_PROJECT_ID",
+        "ORBITAL_SESSION_ID"
+      ],
+      "tool_timeout_sec": 1800
+    }
+  }
+}

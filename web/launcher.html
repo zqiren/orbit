@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit</title>
+    <link rel="icon" href="/favicon.ico" />
+    <!-- The launcher's panel (web/src/launcher). Its theme is the system's, before first paint, and with
+         Reduce Transparency its surface is the tonal one; ?theme=light|dark and ?mat=off are for the stills. -->
+    <script>
+      (function () {
+        var root = document.documentElement, q = new URLSearchParams(location.search), mql = null;
+        try { mql = window.matchMedia('(prefers-color-scheme: dark)'); } catch (e) {}
+        function apply() {
+          var t = q.get('theme');
+          root.dataset.theme = t === 'dark' || t === 'light' ? t : (mql && mql.matches ? 'dark' : 'light');
+        }
+        apply();
+        var calm = false;
+        try { calm = window.matchMedia('(prefers-reduced-transparency: reduce)').matches; } catch (e) {}
+        if (q.get('mat') === 'off' || calm) root.dataset.mat = 'off';
+        if (mql && mql.addEventListener) mql.addEventListener('change', apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/launcher/main.tsx"></script>
+  </body>
+</html>

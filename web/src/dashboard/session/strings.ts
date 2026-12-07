@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// The session page's words (and the "Continue in" marks and the toast the
+// file page shares). Chinese first; the English beside it is derived from
+// it. Keys start with "session." (merged in shared/useText.ts).
+
+import type { StringEntry } from '@vendor/i18n/strings';
+
+export const SESSION_STRINGS = {
+  'session.today': { zh: '今天 · {time}', en: 'Today · {time}' },
+  'session.yesterday': { zh: '昨天 · {time}', en: 'Yesterday · {time}' },
+  'session.turns.one': { zh: '{n} 轮', en: '{n} turn' },
+  'session.turns.other': { zh: '{n} 轮', en: '{n} turns' },
+  'session.tokens': { zh: '{n} token', en: '{n} tokens' },
+  'session.tokensExact': { zh: '{n} token，由 {agent} 记录', en: '{n} tokens, as {agent} recorded' },
+  'session.artifacts.one': { zh: '{n} 个产出', en: '{n} artifact' },
+  'session.artifacts.other': { zh: '{n} 个产出', en: '{n} artifacts' },
+  'session.files.one': { zh: '{n} 个文件', en: '{n} file' },
+  'session.files.other': { zh: '{n} 个文件', en: '{n} files' },
+  'session.memory': { zh: '{n} 条记入记忆', en: '{n} added to memory' },
+  'session.created': { zh: '在这里创建', en: 'Created here' },
+  'session.mem.state': { zh: '现状', en: 'Now' },
+  'session.mem.decisions': { zh: '决策', en: 'Decisions' },
+  'session.mem.lessons': { zh: '经验', en: 'Lessons' },
+  'session.continueIn': { zh: '继续', en: 'Continue in' },
+  'session.continueWith': { zh: '在 {agent} 中继续', en: 'Continue in {agent}' },
+  'session.moreAgents': { zh: '更多 Agent', en: 'More agents' },
+  'session.terminal': { zh: '终端', en: 'Terminal' },
+  'session.inApp': { zh: '桌面版', en: 'Desktop app' },
+  'session.steps.one': { zh: '{n} 步', en: '{n} step' },
+  'session.steps.other': { zh: '{n} 步', en: '{n} steps' },
+  'session.earlier': { zh: '更早的消息', en: 'Earlier messages' },
+  'session.later': { zh: '后面的消息', en: 'Later messages' },
+  'session.more': { zh: '展开', en: 'Show more' },
+  'session.less': { zh: '收起', en: 'Show less' },
+  'session.jump': { zh: '你的消息', en: 'Your messages' },
+  'session.notShown': { zh: '更早的消息未显示', en: 'Earlier messages not shown' },
+  'session.earlierFailed': { zh: '没能读取更早的消息', en: "Couldn't load earlier messages" },
+  'session.stop.usageLimit': { zh: '已达用量上限', en: 'Usage limit reached' },
+  'session.stop.usageLimitAt': { zh: '已达用量上限 · {time} 重置', en: 'Usage limit reached · resets {time}' },
+  'session.undo': { zh: '撤销', en: 'Undo' },
+  // what the Orbital app put in a message (appTexts.ts): the quiet line's words
+  'session.app': { zh: '由 Orbital 附上', en: 'Added by Orbital' },
+  'session.app.jobs': { zh: '长任务说明', en: 'Long-running commands' },
+  'session.app.agents': { zh: '其他 Agent', en: 'Other agents' },
+  'session.app.noDispatch': { zh: '不能交给其他 Agent', en: 'No hand-offs' },
+  'session.app.connectors': { zh: '可用的连接', en: 'Connected services' },
+  'session.app.skills.one': { zh: '{n} 个技能', en: '{n} skill' },
+  'session.app.skills.other': { zh: '{n} 个技能', en: '{n} skills' },
+  'session.app.recap': { zh: '之前的对话', en: 'Conversation so far' },
+  'session.app.logs': { zh: '之前的会话记录', en: 'Previous session logs' },
+  'session.app.files': { zh: '附件 {name}', en: 'Attached {name}' },
+  'session.app.filesMore': { zh: '附件 {name} 等 {more} 个', en: 'Attached {name} and {more} more' },
+  'session.app.skill': { zh: '技能 {name}', en: 'Skill {name}' },
+  'session.app.ask': { zh: '回答：{q}', en: 'Answer to: {q}' },
+  'session.app.record': { zh: '请求记入记忆', en: 'Asked to record memory' },
+  'session.app.workerDone': { zh: '{agent} 已完成', en: '{agent} finished' },
+  'session.app.workerFailed': { zh: '{agent} 没有完成', en: "{agent} didn't finish" },
+  'session.app.jobsReport': { zh: '后台任务的结果', en: 'Background jobs report' },
+  'session.app.schedule': { zh: '定时任务 · {name}', en: 'Scheduled · {name}' },
+  'session.app.fileWatch': { zh: '文件变化 · {name}', en: 'File watch · {name}' },
+} satisfies Record<string, StringEntry>;
